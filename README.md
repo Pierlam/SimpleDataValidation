@@ -6,7 +6,7 @@ It provides more than 30 built-in validation functions to check data types, leng
 
 The library is written in C# and developed using Visual Studio 2026. It targets both .NET 8 and .NET 10.
 
-The codebase is covered by 89 unit tests to ensure reliability and prevent regressions as new features and improvements are introduced.
+The codebase is covered by 90 unit tests to ensure reliability and prevent regressions as new features and improvements are introduced.
 
 # A quick example
 

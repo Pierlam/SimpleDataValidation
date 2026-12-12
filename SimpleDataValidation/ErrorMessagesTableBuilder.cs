@@ -83,6 +83,12 @@ internal class ErrorMessagesTableBuilder
             return Build_da_dk();
         }
 
+        // bengali
+        if (lang.Equals("bn-bd", StringComparison.OrdinalIgnoreCase))
+        {
+            return Build_bn();
+        }
+
         throw new NotImplementedException("Language '"+lang+"' not found in the error message table");
     }
 
@@ -587,6 +593,51 @@ internal class ErrorMessagesTableBuilder
 
             { lang + ErrorCode.BankIban, "{0} skal være en gyldig IBAN" },
             { lang + ErrorCode.BankCardNumber, "{0} skal være et gyldigt kortnummer" },
+        };
+
+        return tableErrorMsg;
+    }
+
+    static Dictionary<string, string> Build_bn()
+    {
+        string lang = "bn.";
+        Dictionary<string, string> tableErrorMsg = new Dictionary<string, string>
+        {
+            { lang + ErrorCode.True, "{0} সত্য হতে হবে" },
+            { lang + ErrorCode.False, "{0} মিথ্যা হতে হবে" },
+            { lang + ErrorCode.Null, "{0} শূন্য হতে হবে" },
+            { lang + ErrorCode.NotNull, "{0} প্রয়োজনীয়" },
+            { lang + ErrorCode.NotNullOrEmpty, "{0} প্রয়োজনীয়" },
+            { lang + ErrorCode.NotNullOrWhiteSpace, "{0} প্রয়োজনীয়" },
+
+            { lang + ErrorCode.Letters, "{0} শুধুমাত্র অক্ষর রয়েছে থাকতে হবে" },
+            { lang + ErrorCode.Digits, "{0} শুধুমাত্র সংখ্যা থাকতে হবে" },
+            { lang + ErrorCode.LettersDigitsUnderscore, "{0} শুধুমাত্র অক্ষর, সংখ্যা বা আন্ডারস্কোর থাকতে হবে" },
+
+            { lang + ErrorCode.StartsWith, "{0} এর সাথে শুরু হতে হবে: {1}" },
+            { lang + ErrorCode.EndsWith, "{0} এর সাথে শেষ হতে হবে: {1}" },
+            { lang + ErrorCode.Contains, "{0} এ থাকতে হবে: {1}" },
+            { lang + ErrorCode.NotContains, "{0} এ থাকা উচিত নয়: {1}" },
+            { lang + ErrorCode.FirstCharIn, "{0} এর প্রথম অক্ষর এই একটি হতে হবে: {1}" },
+            { lang + ErrorCode.FirstCharNotIn, "{0} এর প্রথম অক্ষর এই একটি নয় হতে হবে: {1}" },
+
+            { lang + ErrorCode.BetweenLength, "{0} এর দৈর্ঘ্য {1} এবং {2} অক্ষরের মধ্যে হতে হবে" },
+            { lang + ErrorCode.MinLength, "{0} এর দৈর্ঘ্য কমপক্ষে {1} অক্ষর হতে হবে" },
+            { lang + ErrorCode.MaxLength, "{0} এর দৈর্ঘ্য {1} অক্ষরের বেশি হতে পারে না" },
+            { lang + ErrorCode.ExactLength, "{0} এর দৈর্ঘ্য ঠিক {1} অক্ষর হতে হবে" },
+
+            { lang + ErrorCode.Bool, "{0} একটি বুলিয়ান হতে হবে" },
+            { lang + ErrorCode.Int, "{0} একটি পূর্ণসংখ্যা হতে হবে" },
+            { lang + ErrorCode.Uint, "{0} একটি স্বাক্ষরিত পূর্ণসংখ্যা হতে হবে" },
+            { lang + ErrorCode.Number, "{0} একটি সংখ্যা হতে হবে" },
+            { lang + ErrorCode.String, "{0} একটি স্ট্রিং হতে হবে" },
+            { lang + ErrorCode.EqualsString, "{0} এর সমান হতে হবে: {1}" },
+            { lang + ErrorCode.EqualsDate, "{0} নির্দিষ্ট তারিখের সমান হতে হবে: {1}" },
+            { lang + ErrorCode.FormatDate, "{0} একটি বৈধ তারিখ হতে হবে" },
+
+            { lang + ErrorCode.Email, "{0} একটি বৈধ ইমেল ঠিকানা হতে হবে" },
+            { lang + ErrorCode.BankIban, "{0} একটি বৈধ IBAN হতে হবে" },
+            { lang + ErrorCode.BankCardNumber, "{0} একটি বৈধ কার্ড নম্বর হতে হবে" },
         };
 
         return tableErrorMsg;
