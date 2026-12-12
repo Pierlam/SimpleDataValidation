@@ -697,7 +697,7 @@ public partial class RuleValidator
     {
         if (value == null) return errorMessage;
 
-        if (value.GetType() != typeof(int) && value.GetType() != typeof(double) && value.GetType() != typeof(float) && value.GetType() != typeof(BigInteger)) return errorMessage;
+        if (value.GetType() != typeof(int) && value.GetType() != typeof(uint) && value.GetType() != typeof(double) && value.GetType() != typeof(float) && value.GetType() != typeof(BigInteger)) return errorMessage;
 
         return string.Empty;
     }

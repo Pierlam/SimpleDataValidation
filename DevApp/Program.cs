@@ -56,9 +56,23 @@ void TestIntValue()
     Console.WriteLine("Int validation: " + errMsg);
 }
 
+void TestUIntValue()
+{
+    uint a = 12;
+    string s = "";
+    string errMsg;
+
+    errMsg = V.Uint("field", a);
+    Console.WriteLine("UInt validation: " + errMsg);
+
+    errMsg = V.Uint("field", "12");
+    Console.WriteLine("UInt validation: " + errMsg);
+}
+
 //========MAIN:
 Console.WriteLine("=> Dev lib SimpleDataValidation:");
 
-TestIntValue();
+//TestIntValue();
+TestUIntValue();
 
 //TestDates();

@@ -300,7 +300,7 @@ public partial class V
     public static string Uint(string dataName, object value, string errorMessage) => _defaultInst.Uint(dataName, value, errorMessage);
 
     /// <summary>
-    /// Validates that the provided value is a number: int or double or real.
+    /// Validates that the provided value is a number: int, uint, double, float.
     /// </summary>
     /// <param name="dataName"></param>
     /// <param name="value"></param>
@@ -308,7 +308,7 @@ public partial class V
     public static string Number(string dataName, object value) => _defaultInst.Number(dataName, value);
 
     /// <summary>
-    /// Validates that the provided value is a number: int or double.
+    /// Validates that the provided value is a number: int, uint, double, float.
     /// </summary>
     /// <param name="dataName"></param>
     /// <param name="value"></param>

@@ -129,6 +129,7 @@ EmailStrict                Check that the email format is valid , more strict bu
  
 Bool                       Check that the object value is a boolean.
 Int                        Check that the object value is an integer.
+Uint                       Check that the object value is an unsigned integer.
 Number                     Check that the object value is a number: integer, double, float or BigInteger.
 String                     Check that the object value is a string.
 
