@@ -1,8 +1,8 @@
 # What is SimpleDataValidation?
 
-SimpleDataValidation is an open-source .NET library designed to validate data in a simple and intuitive way.
+A library designed to validate data in a simple and intuitive way.
 
-It provides more than 30 built-in validation functions to check data types, lengths, formats, and much more. These include NotNull, Length, StartsWith, Email, IBAN, and CreditCardNumber.
+It provides more than 30 built-in validation functions to check data types, lengths, formats, and much more. These include NotNull, Length, StartsWith, Email, IBAN, and CreditCardNumber. More than 10 languages are available for error messages.
 
 The library is written in C# and developed using Visual Studio 2026. It targets both .NET 8 and .NET 10.
 
@@ -62,7 +62,15 @@ The Name value is correct!
 
 
 In multithreaded environments, it is stronlgy recommanded to use VInst in place of V.
+
+```
+VInst vInst = V.CreateInst();
+errMsg = vInst.NotNull("field", null);
+ -> "field is required"
+```
+
 See the end of this document for instructions on how to use it. 
+
  
 # Another way to validate data
 
@@ -130,7 +138,7 @@ EmailStrict                Check that the email format is valid , more strict bu
 Bool                       Check that the object value is a boolean.
 Int                        Check that the object value is an integer.
 Uint                       Check that the object value is an unsigned integer.
-Number                     Check that the object value is a number: integer, double, float or BigInteger.
+Number                     Check that the object value is a number: integer, unint, double, float or BigInteger.
 String                     Check that the object value is a string.
 
 Equals                     Check that a string or dateTime value equals the specified value.
@@ -369,6 +377,10 @@ errMsg = V.Define("field", "johnjohn").AddMinLength(10).AddMaxLength(5).Validate
 // will stop on the first error, so the max length validation will not be executed
 errMsg = V.Define("field", "johnjohn").AddMinLength(10).AddMaxLength(4).Validate(ValidOptions.StopOnFirstError);
   -> errMsg contains only the first error: "field must be at least 10 characters long"
+
+// the last rule is ok, others are wrong, so not an error, it's like a boolean OR
+errMsg = V.Define("field", "john").AddEquals("louis").AddEquals("franck").AddEquals("john").ValidateMinOne();
+
 ```
 
 ## Use an instance in place of V
