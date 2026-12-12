@@ -78,6 +78,18 @@ public partial class VChain
         return this;
     }
 
+    public VChain AddEquals(string expectedValue)
+    {
+        _ruleBases.Add(new RuleStringEquals(expectedValue));
+        return this;
+    }
+
+    public VChain AddEquals(DateTime expectedValue)
+    {
+        _ruleBases.Add(new RuleDateTimeEquals(expectedValue));
+        return this;
+    }
+
     public VChain AddStartsWith(string start)
     {
         _ruleBases.Add(new RuleStartsWith(start));
@@ -138,6 +150,12 @@ public partial class VChain
         return this;
     }
 
+    public VChain AddFirstCharLetter()
+    {
+        _ruleBases.Add(new RuleFirstCharLetter());
+        return this;
+    }
+
     public VChain AddMinLength(int length)
     {
         _ruleBases.Add(new RuleMinLength(length));
@@ -172,42 +190,6 @@ public partial class VChain
     {
         _ruleBases.Add(new RuleBankCardNumber(cardBank));
         return this;
-    }
-
-    /// <summary>
-    /// Apply the defined validation rules to the value and return an error message if any rule fails. If all rules pass, return an empty string.
-    /// </summary>
-    /// <returns></returns>
-    public string Validate()
-    {
-        return Validate(ValidOptions.ContinueOnAllErrors);
-    }
-
-    /// <summary>
-    /// Apply the defined validation rules to the value and return an error message if any rule fails. If all rules pass, return an empty string.
-    /// </summary>
-    /// <param name="options"></param>
-    /// <returns></returns>
-    public string Validate(ValidOptions options)
-    {
-        string finalErrMsg = string.Empty;
-        foreach (var rule in _ruleBases)
-        {
-            string errMsg = RuleValidator.Validate(_errorMessageMgr, rule, _dataName, _value);
-            if (!string.IsNullOrEmpty(errMsg))
-            {
-                if (!string.IsNullOrEmpty(finalErrMsg))
-                {
-                    finalErrMsg += _errorMessageMgr.BetweenMsg;
-                }
-                finalErrMsg += errMsg;
-            }
-            if (options == ValidOptions.StopOnFirstError && !string.IsNullOrEmpty(finalErrMsg))
-            {
-                break;
-            }
-        }
-        return finalErrMsg.Trim();
     }
 
 }

@@ -83,6 +83,12 @@ internal class ErrorMessagesTableBuilder
             return Build_da_dk();
         }
 
+        // bengali
+        if (lang.Equals("bn-bd", StringComparison.OrdinalIgnoreCase))
+        {
+            return Build_bn();
+        }
+
         throw new NotImplementedException("Language '"+lang+"' not found in the error message table");
     }
 
@@ -106,6 +112,7 @@ internal class ErrorMessagesTableBuilder
             { lang + ErrorCode.EndsWith, "{0} must ends with: {1}" },
             { lang + ErrorCode.FirstCharIn, "{0} first char must be in: {1}" },
             { lang + ErrorCode.FirstCharNotIn, "{0} first char must be not in: {1}" },
+            { lang + ErrorCode.FirstCharLetter, "{0} first char must be a letter" },
             { lang + ErrorCode.Contains, "{0} must contain: {1}" },
             { lang + ErrorCode.NotContains, "{0} must not contain: {1}" },
 
@@ -116,8 +123,12 @@ internal class ErrorMessagesTableBuilder
 
             { lang + ErrorCode.Bool, "{0} must be a boolean" },
             { lang + ErrorCode.Int, "{0} must be an integer" },
+            { lang + ErrorCode.Uint, "{0} must be an unsigned integer" },
             { lang + ErrorCode.Number, "{0} must be a number" },
             { lang + ErrorCode.String, "{0} must be a string" },
+
+            { lang + ErrorCode.EqualsString, "{0} must be equal to: {1}" },
+            { lang + ErrorCode.EqualsDate, "{0} must be equal to the specified date: {1}" },
 
             { lang + ErrorCode.FormatDate, "{0} must be a valid date" },
 
@@ -160,8 +171,11 @@ internal class ErrorMessagesTableBuilder
 
             { lang + ErrorCode.Bool, "{0} must be a Boolean value" },
             { lang + ErrorCode.Int, "{0} must be an integer" },
+            { lang + ErrorCode.Uint, "{0} must be an unsigned integer" },
             { lang + ErrorCode.Number, "{0} must be a number" },
             { lang + ErrorCode.String, "{0} must be a string" },
+            { lang + ErrorCode.EqualsString, "{0} must be equal to: {1}" },
+            { lang + ErrorCode.EqualsDate, "{0} must be equal to the specified date: {1}" },
             { lang + ErrorCode.FormatDate, "{0} must be a valid date" },
 
             { lang + ErrorCode.Email, "{0} must be a valid email address" },
@@ -202,8 +216,11 @@ internal class ErrorMessagesTableBuilder
 
             { lang + ErrorCode.Bool, "{0} deve essere un valore booleano" },
             { lang + ErrorCode.Int, "{0} deve essere un numero intero" },
+            { lang + ErrorCode.Uint, "{0} deve essere un numero intero senza segno" },
             { lang + ErrorCode.Number, "{0} deve essere un numero" },
             { lang + ErrorCode.String, "{0} deve essere una stringa" },
+            { lang + ErrorCode.EqualsString, "{0} deve essere uguale a: {1}" },
+            { lang + ErrorCode.EqualsDate, "{0} deve essere uguale alla data specificata: {1}" },
 
             { lang + ErrorCode.FormatDate, "{0} deve essere una data valida" },
 
@@ -247,8 +264,11 @@ internal class ErrorMessagesTableBuilder
 
             { lang + ErrorCode.Bool, "{0} muss ein boolescher Wert sein" },
             { lang + ErrorCode.Int, "{0} muss eine ganze Zahl sein" },
+            { lang + ErrorCode.Uint, "{0} muss eine vorzeichenlose ganze Zahl sein" },
             { lang + ErrorCode.Number, "{0} muss eine Zahl sein" },
             { lang + ErrorCode.String, "{0} muss eine Zeichenkette sein" },
+            { lang + ErrorCode.EqualsString, "{0} muss gleich sein mit: {1}" },
+            { lang + ErrorCode.EqualsDate, "{0} muss gleich dem angegebenen Datum sein: {1}" },
 
             { lang + ErrorCode.FormatDate, "{0} muss ein gültiges Datum sein" },
 
@@ -289,8 +309,11 @@ internal class ErrorMessagesTableBuilder
 
             { lang + ErrorCode.Bool, "{0} debe ser un valor booleano" },
             { lang + ErrorCode.Int, "{0} debe ser un número entero" },
+            { lang + ErrorCode.Uint, "{0} debe ser un número entero sin signo" },
             { lang + ErrorCode.Number, "{0} debe ser un número" },
             { lang + ErrorCode.String, "{0} debe ser una cadena de texto" },
+            { lang + ErrorCode.EqualsString, "{0} debe ser igual a: {1}" },
+            { lang + ErrorCode.EqualsDate, "{0} debe ser igual a la fecha especificada: {1}" },
 
             { lang + ErrorCode.FormatDate, "{0} debe ser una fecha válida" },
 
@@ -332,8 +355,11 @@ internal class ErrorMessagesTableBuilder
 
             { lang + ErrorCode.Bool, "{0} doit être une valeur booléenne" },
             { lang + ErrorCode.Int, "{0} doit être un entier" },
+            { lang + ErrorCode.Uint, "{0} doit être un entier non signé" },
             { lang + ErrorCode.Number, "{0} doit être un nombre" },
             { lang + ErrorCode.String, "{0} doit être une chaîne de caractères" },
+            { lang + ErrorCode.EqualsString, "{0} doit être égal à : {1}" },
+            { lang + ErrorCode.EqualsDate, "{0} doit être égal à la date spécifiée : {1}" },
 
             { lang + ErrorCode.FormatDate, "{0} doit être une date valide" },
 
@@ -377,8 +403,11 @@ internal class ErrorMessagesTableBuilder
 
             { lang + ErrorCode.Bool, "{0} 必须是布尔值" },
             { lang + ErrorCode.Int, "{0} 必须是整数" },
+            { lang + ErrorCode.Uint, "{0} 必须是无符号整数" },
             { lang + ErrorCode.Number, "{0} 必须是数字" },
             { lang + ErrorCode.String, "{0} 必须是字符串" },
+            { lang + ErrorCode.EqualsString, "{0} 必须等于：{1}" },
+            { lang + ErrorCode.EqualsDate, "{0} 必须等于指定日期：{1}" },
             { lang + ErrorCode.FormatDate, "{0} 必须是有效的日期" },
 
             { lang + ErrorCode.Email, "{0} 必须是有效的电子邮件地址" },
@@ -417,8 +446,11 @@ internal class ErrorMessagesTableBuilder
 
             { lang + ErrorCode.Bool, "{0} एक बूलियन मान होना चाहिए" },
             { lang + ErrorCode.Int, "{0} एक पूर्णांक होना चाहिए" },
+            { lang + ErrorCode.Uint, "{0} एक हस्ताक्षरित पूर्णांक होना चाहिए" },
             { lang + ErrorCode.Number, "{0} एक संख्या होनी चाहिए" },
             { lang + ErrorCode.String, "{0} एक स्ट्रिंग होनी चाहिए" },
+            { lang + ErrorCode.EqualsString, "{0} इसके बराबर होना चाहिए: {1}" },
+            { lang + ErrorCode.EqualsDate, "{0} निर्दिष्ट दिनांक के बराबर होना चाहिए: {1}" },
             { lang + ErrorCode.FormatDate, "{0} एक मान्य दिनांक होनी चाहिए" },
 
             { lang + ErrorCode.Email, "{0} एक मान्य ई-मेल पता होना चाहिए" },
@@ -459,8 +491,11 @@ internal class ErrorMessagesTableBuilder
 
             { lang + ErrorCode.Bool, "{0} deve ser um valor booleano" },
             { lang + ErrorCode.Int, "{0} deve ser um número inteiro" },
+            { lang + ErrorCode.Uint, "{0} deve ser um número inteiro sem sinal" },
             { lang + ErrorCode.Number, "{0} deve ser um número" },
             { lang + ErrorCode.String, "{0} deve ser uma cadeia de caracteres" },
+            { lang + ErrorCode.EqualsString, "{0} deve ser igual a: {1}" },
+            { lang + ErrorCode.EqualsDate, "{0} deve ser igual à data especificada: {1}" },
             { lang + ErrorCode.FormatDate, "{0} deve ser uma data válida" },
 
             { lang + ErrorCode.Email, "{0} deve ser um endereço de e-mail válido" },
@@ -501,8 +536,11 @@ internal class ErrorMessagesTableBuilder
 
             { lang + ErrorCode.Bool, "{0} deve ser um valor booleano" },
             { lang + ErrorCode.Int, "{0} deve ser um número inteiro" },
+            { lang + ErrorCode.Uint, "{0} deve ser um número inteiro sem sinal" },
             { lang + ErrorCode.Number, "{0} deve ser um número" },
             { lang + ErrorCode.String, "{0} deve ser uma string" },
+            { lang + ErrorCode.EqualsString, "{0} deve ser igual a: {1}" },
+            { lang + ErrorCode.EqualsDate, "{0} deve ser igual à data especificada: {1}" },
             { lang + ErrorCode.FormatDate, "{0} deve ser uma data válida" },
 
             { lang + ErrorCode.Email, "{0} deve ser um endereço de e-mail válido" },
@@ -543,8 +581,11 @@ internal class ErrorMessagesTableBuilder
 
             { lang + ErrorCode.Bool, "{0} skal være en boolesk værdi" },
             { lang + ErrorCode.Int, "{0} skal være et heltal" },
+            { lang + ErrorCode.Uint, "{0} skal være et usigneret heltal" },
             { lang + ErrorCode.Number, "{0} skal være et tal" },
             { lang + ErrorCode.String, "{0} skal være en tekststreng" },
+            { lang + ErrorCode.EqualsString, "{0} skal være lig med: {1}" },
+            { lang + ErrorCode.EqualsDate, "{0} skal være lig med den angivne dato: {1}" },
 
             { lang + ErrorCode.FormatDate, "{0} skal være en gyldig dato" },
 
@@ -552,6 +593,96 @@ internal class ErrorMessagesTableBuilder
 
             { lang + ErrorCode.BankIban, "{0} skal være en gyldig IBAN" },
             { lang + ErrorCode.BankCardNumber, "{0} skal være et gyldigt kortnummer" },
+        };
+
+        return tableErrorMsg;
+    }
+
+    static Dictionary<string, string> Build_bn()
+    {
+        string lang = "bn.";
+        Dictionary<string, string> tableErrorMsg = new Dictionary<string, string>
+        {
+            { lang + ErrorCode.True, "{0} সত্য হতে হবে" },
+            { lang + ErrorCode.False, "{0} মিথ্যা হতে হবে" },
+            { lang + ErrorCode.Null, "{0} শূন্য হতে হবে" },
+            { lang + ErrorCode.NotNull, "{0} প্রয়োজনীয়" },
+            { lang + ErrorCode.NotNullOrEmpty, "{0} প্রয়োজনীয়" },
+            { lang + ErrorCode.NotNullOrWhiteSpace, "{0} প্রয়োজনীয়" },
+
+            { lang + ErrorCode.Letters, "{0} শুধুমাত্র অক্ষর রয়েছে থাকতে হবে" },
+            { lang + ErrorCode.Digits, "{0} শুধুমাত্র সংখ্যা থাকতে হবে" },
+            { lang + ErrorCode.LettersDigitsUnderscore, "{0} শুধুমাত্র অক্ষর, সংখ্যা বা আন্ডারস্কোর থাকতে হবে" },
+
+            { lang + ErrorCode.StartsWith, "{0} এর সাথে শুরু হতে হবে: {1}" },
+            { lang + ErrorCode.EndsWith, "{0} এর সাথে শেষ হতে হবে: {1}" },
+            { lang + ErrorCode.Contains, "{0} এ থাকতে হবে: {1}" },
+            { lang + ErrorCode.NotContains, "{0} এ থাকা উচিত নয়: {1}" },
+            { lang + ErrorCode.FirstCharIn, "{0} এর প্রথম অক্ষর এই একটি হতে হবে: {1}" },
+            { lang + ErrorCode.FirstCharNotIn, "{0} এর প্রথম অক্ষর এই একটি নয় হতে হবে: {1}" },
+
+            { lang + ErrorCode.BetweenLength, "{0} এর দৈর্ঘ্য {1} এবং {2} অক্ষরের মধ্যে হতে হবে" },
+            { lang + ErrorCode.MinLength, "{0} এর দৈর্ঘ্য কমপক্ষে {1} অক্ষর হতে হবে" },
+            { lang + ErrorCode.MaxLength, "{0} এর দৈর্ঘ্য {1} অক্ষরের বেশি হতে পারে না" },
+            { lang + ErrorCode.ExactLength, "{0} এর দৈর্ঘ্য ঠিক {1} অক্ষর হতে হবে" },
+
+            { lang + ErrorCode.Bool, "{0} একটি বুলিয়ান হতে হবে" },
+            { lang + ErrorCode.Int, "{0} একটি পূর্ণসংখ্যা হতে হবে" },
+            { lang + ErrorCode.Uint, "{0} একটি স্বাক্ষরিত পূর্ণসংখ্যা হতে হবে" },
+            { lang + ErrorCode.Number, "{0} একটি সংখ্যা হতে হবে" },
+            { lang + ErrorCode.String, "{0} একটি স্ট্রিং হতে হবে" },
+            { lang + ErrorCode.EqualsString, "{0} এর সমান হতে হবে: {1}" },
+            { lang + ErrorCode.EqualsDate, "{0} নির্দিষ্ট তারিখের সমান হতে হবে: {1}" },
+            { lang + ErrorCode.FormatDate, "{0} একটি বৈধ তারিখ হতে হবে" },
+
+            { lang + ErrorCode.Email, "{0} একটি বৈধ ইমেল ঠিকানা হতে হবে" },
+            { lang + ErrorCode.BankIban, "{0} একটি বৈধ IBAN হতে হবে" },
+            { lang + ErrorCode.BankCardNumber, "{0} একটি বৈধ কার্ড নম্বর হতে হবে" },
+        };
+
+        return tableErrorMsg;
+    }
+
+    static Dictionary<string, string> Build_nl()
+    {
+        string lang = "nl.";
+        Dictionary<string, string> tableErrorMsg = new Dictionary<string, string>
+        {
+            { lang + ErrorCode.True, "{0} moet waar zijn" },
+            { lang + ErrorCode.False, "{0} moet onwaar zijn" },
+            { lang + ErrorCode.Null, "{0} moet nul zijn" },
+            { lang + ErrorCode.NotNull, "{0} is verplicht" },
+            { lang + ErrorCode.NotNullOrEmpty, "{0} is verplicht" },
+            { lang + ErrorCode.NotNullOrWhiteSpace, "{0} is verplicht" },
+
+            { lang + ErrorCode.Letters, "{0} moet alleen letters bevatten" },
+            { lang + ErrorCode.Digits, "{0} moet alleen cijfers bevatten" },
+            { lang + ErrorCode.LettersDigitsUnderscore, "{0} mag alleen letters, cijfers of onderstrepingsteken bevatten" },
+
+            { lang + ErrorCode.StartsWith, "{0} moet beginnen met: {1}" },
+            { lang + ErrorCode.EndsWith, "{0} moet eindigen met: {1}" },
+            { lang + ErrorCode.Contains, "{0} moet bevatten: {1}" },
+            { lang + ErrorCode.NotContains, "{0} mag niet bevatten: {1}" },
+            { lang + ErrorCode.FirstCharIn, "{0} eerste teken moet een van deze zijn: {1}" },
+            { lang + ErrorCode.FirstCharNotIn, "{0} eerste teken mag niet een van deze zijn: {1}" },
+
+            { lang + ErrorCode.BetweenLength, "{0} lengte moet tussen {1} en {2} tekens zijn" },
+            { lang + ErrorCode.MinLength, "{0} moet minimaal {1} tekens lang zijn" },
+            { lang + ErrorCode.MaxLength, "{0} mag niet langer zijn dan {1} tekens" },
+            { lang + ErrorCode.ExactLength, "{0} moet exact {1} tekens lang zijn" },
+
+            { lang + ErrorCode.Bool, "{0} moet een booleaan zijn" },
+            { lang + ErrorCode.Int, "{0} moet een geheel getal zijn" },
+            { lang + ErrorCode.Uint, "{0} moet een geheel getal zonder teken zijn" },
+            { lang + ErrorCode.Number, "{0} moet een getal zijn" },
+            { lang + ErrorCode.String, "{0} moet een tekenreeks zijn" },
+            { lang + ErrorCode.EqualsString, "{0} moet gelijk zijn aan: {1}" },
+            { lang + ErrorCode.EqualsDate, "{0} moet gelijk zijn aan de opgegeven datum: {1}" },
+            { lang + ErrorCode.FormatDate, "{0} moet een geldige datum zijn" },
+
+            { lang + ErrorCode.Email, "{0} moet een geldig e-mailadres zijn" },
+            { lang + ErrorCode.BankIban, "{0} moet een geldige IBAN zijn" },
+            { lang + ErrorCode.BankCardNumber, "{0} moet een geldig kaartnummer zijn" },
         };
 
         return tableErrorMsg;

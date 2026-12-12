@@ -32,6 +32,8 @@ public enum ErrorCode
 
     FirstCharNotIn,
 
+    FirstCharLetter,
+
     BetweenLength,
 
     MinLength,
@@ -46,10 +48,15 @@ public enum ErrorCode
 
     Int,
 
+    Uint,
+
     Number,
 
 
     String,
+
+    EqualsString,
+    EqualsDate,
 
     FormatDate,
 

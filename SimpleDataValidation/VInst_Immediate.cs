@@ -325,6 +325,26 @@ public partial class VInst
         return RuleValidator.NotContainsCaseInsensitive(_errorMessageMgr, dataName, value, start);
     }
 
+    public string Equals(string dataName, string value, string expectedValue)
+    {
+        return RuleValidator.StringEquals(_errorMessageMgr, dataName, value, expectedValue);
+    }
+
+    public string Equals(string dataName, string value, string expectedValue, string errorMessage)
+    {
+        return RuleValidator.StringEquals(dataName, value, expectedValue, errorMessage);
+    }
+
+    public string Equals(string dataName, DateTime value, DateTime expectedValue)
+    {
+        return RuleValidator.DateTimeEquals(_errorMessageMgr, dataName, value, expectedValue);
+    }
+
+    public string Equals(string dataName, DateTime value, DateTime expectedValue, string errorMessage)
+    {
+        return RuleValidator.DateTimeEquals(dataName, value, expectedValue, errorMessage);
+    }
+
 
     public string FirstCharIn(string dataName, string value, string chars)
     {
@@ -354,6 +374,16 @@ public partial class VInst
     public string FirstCharNotIn(string dataName, string value, string chars, string errorMessage)
     {
         return RuleValidator.FirstCharNotIn(dataName, value, chars, errorMessage);
+    }
+
+    public string FirstCharLetter(string dataName, string value)
+    {
+        return RuleValidator.FirstCharLetter(_errorMessageMgr, dataName, value);
+    }
+
+    public string FirstCharLetter(string dataName, string value, string errorMessage)
+    {
+        return RuleValidator.FirstCharLetter(dataName, value, errorMessage);
     }
 
     /// <summary>
@@ -489,6 +519,29 @@ public partial class VInst
     public string Int(string dataName, object value, string errorMessage)
     {
         return RuleValidator.Int(dataName, value, errorMessage);
+    }
+
+    /// <summary>
+    /// Validates that the provided value is an unsigned integer.
+    /// </summary>
+    /// <param name="dataName"></param>
+    /// <param name="value"></param>
+    /// <returns></returns>
+    public string Uint(string dataName, object value)
+    {
+        return RuleValidator.Uint(_errorMessageMgr, dataName, value);
+    }
+
+    /// <summary>
+    /// Validates that the provided value is an unsigned integer.
+    /// </summary>
+    /// <param name="dataName"></param>
+    /// <param name="value"></param>
+    /// <param name="errorMessage"></param>
+    /// <returns></returns>
+    public string Uint(string dataName, object value, string errorMessage)
+    {
+        return RuleValidator.Uint(dataName, value, errorMessage);
     }
 
     /// <summary>

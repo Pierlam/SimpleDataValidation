@@ -4,10 +4,10 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace SimpleDataValidation.Tests;
+namespace SimpleDataValidation.Tests.V_Directs;
 
 [TestClass]
-public class Test_V_IntNumberString
+public class Test_V_TypeIntNumberString
 {
     [TestMethod]
     public void Bool()
@@ -38,6 +38,26 @@ public class Test_V_IntNumberString
 
         errMsg = V.Int("field", null, "Custom error message");
         Assert.AreEqual("Custom error message", errMsg);
+    }
+
+    [TestMethod]
+    public void Uint()
+    {
+        string errMsg;
+        errMsg = V.Uint("field", (uint)12);
+        Assert.AreEqual(string.Empty, errMsg);
+
+        errMsg = V.Uint("field", (uint)0);
+        Assert.AreEqual(string.Empty, errMsg);
+
+        errMsg = V.Uint("field", null);
+        Assert.AreEqual("field must be an unsigned integer", errMsg);
+
+        errMsg = V.Uint("field", null, "Custom error message");
+        Assert.AreEqual("Custom error message", errMsg);
+
+        errMsg = V.Uint("field", (int)-5);
+        Assert.AreEqual("field must be an unsigned integer", errMsg);
     }
 
     [TestMethod]

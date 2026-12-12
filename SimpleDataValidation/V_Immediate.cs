@@ -154,6 +154,14 @@ public partial class V
 
     public static string NotContainsCaseInsensitive(string dataName, string value, string start)=> _defaultInst.NotContainsCaseInsensitive(dataName, value, start);
 
+    public static string Equals(string dataName, string value, string expectedValue) => _defaultInst.Equals(dataName, value, expectedValue);
+
+    public static string Equals(string dataName, string value, string expectedValue, string errorMessage) => _defaultInst.Equals(dataName, value, expectedValue, errorMessage);
+
+    public static string Equals(string dataName, DateTime value, DateTime expectedValue) => _defaultInst.Equals(dataName, value, expectedValue);
+
+    public static string Equals(string dataName, DateTime value, DateTime expectedValue, string errorMessage) => _defaultInst.Equals(dataName, value, expectedValue, errorMessage);
+
     public static string FirstCharIn(string dataName, string value, string chars)=> _defaultInst.FirstCharIn(dataName, value, chars);
 
     /// <summary>
@@ -171,6 +179,10 @@ public partial class V
     /// <param name="value"></param>
     /// <returns></returns>
     public static string FirstCharNotIn(string dataName, string value, string chars, string errorMessage) => _defaultInst.FirstCharNotIn(dataName, value, chars, errorMessage);
+
+    public static string FirstCharLetter(string dataName, string value) => _defaultInst.FirstCharLetter(dataName, value);
+
+    public static string FirstCharLetter(string dataName, string value, string errorMessage) => _defaultInst.FirstCharLetter(dataName, value, errorMessage);
 
     /// <summary>
     /// Check that the length of string is between a min (included) and a max (included) value.
@@ -259,7 +271,7 @@ public partial class V
     /// <param name="dataName"></param>
     /// <param name="value"></param>
     /// <returns></returns>
-    public static string Int(string dataName, object value) => _defaultInst.Int(dataName, value);    
+    public static string Int(string dataName, object value) => _defaultInst.Int(dataName, value);
 
     /// <summary>
     /// Validates that the provided value is an integer.
@@ -271,7 +283,24 @@ public partial class V
     public static string Int(string dataName, object value, string errorMessage) => _defaultInst.Int(dataName, value, errorMessage);
 
     /// <summary>
-    /// Validates that the provided value is a number: int or double or real.
+    /// Validates that the provided value is an unsigned integer.
+    /// </summary>
+    /// <param name="dataName"></param>
+    /// <param name="value"></param>
+    /// <returns></returns>
+    public static string Uint(string dataName, object value) => _defaultInst.Uint(dataName, value);
+
+    /// <summary>
+    /// Validates that the provided value is an unsigned integer.
+    /// </summary>
+    /// <param name="dataName"></param>
+    /// <param name="value"></param>
+    /// <param name="errorMessage"></param>
+    /// <returns></returns>
+    public static string Uint(string dataName, object value, string errorMessage) => _defaultInst.Uint(dataName, value, errorMessage);
+
+    /// <summary>
+    /// Validates that the provided value is a number: int, uint, double, float.
     /// </summary>
     /// <param name="dataName"></param>
     /// <param name="value"></param>
@@ -279,7 +308,7 @@ public partial class V
     public static string Number(string dataName, object value) => _defaultInst.Number(dataName, value);
 
     /// <summary>
-    /// Validates that the provided value is a number: int or double.
+    /// Validates that the provided value is a number: int, uint, double, float.
     /// </summary>
     /// <param name="dataName"></param>
     /// <param name="value"></param>

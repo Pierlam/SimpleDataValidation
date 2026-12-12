@@ -325,6 +325,29 @@ public partial class RuleValidator
         return errorMessage;
     }
 
+    //Equals
+    public static string StringEquals(ErrorMessageMgr errorMessageMgr, string dataName, string value, string expectedValue)
+    {
+        return StringEquals(dataName, value, expectedValue, errorMessageMgr.GetMessage(ErrorCode.EqualsString, dataName, expectedValue));
+    }
+
+    public static string StringEquals(string dataName, string value, string expectedValue, string errorMessage)
+    {
+        if (string.Equals(value, expectedValue, StringComparison.Ordinal)) return string.Empty;
+        return errorMessage;
+    }
+
+    public static string DateTimeEquals(ErrorMessageMgr errorMessageMgr, string dataName, DateTime value, DateTime expectedValue)
+    {
+        return DateTimeEquals(dataName, value, expectedValue, errorMessageMgr.GetMessage(ErrorCode.EqualsDate, dataName, expectedValue.ToShortDateString()));
+    }
+
+    public static string DateTimeEquals(string dataName, DateTime value, DateTime expectedValue, string errorMessage)
+    {
+        if (value.Equals(expectedValue)) return string.Empty;
+        return errorMessage;
+    }
+
     //FirstCharIn
     public static string FirstCharIn(ErrorMessageMgr errorMessageMgr, string dataName, string value, string chars)
     {
@@ -353,6 +376,20 @@ public partial class RuleValidator
         if (string.IsNullOrWhiteSpace(chars)) return errorMessage;
 
         if (!chars.Contains(value[0])) return string.Empty;
+
+        return errorMessage;
+    }
+
+    //FirstCharLetter
+    public static string FirstCharLetter(ErrorMessageMgr errorMessageMgr, string dataName, string value)
+    {
+        return FirstCharLetter(dataName, value, errorMessageMgr.GetMessage(ErrorCode.FirstCharLetter, dataName));
+    }
+
+    public static string FirstCharLetter(string dataName, string value, string errorMessage)
+    {
+        if (string.IsNullOrWhiteSpace(value)) return errorMessage;
+        if (char.IsLetter(value[0])) return string.Empty;
 
         return errorMessage;
     }
@@ -611,6 +648,34 @@ public partial class RuleValidator
     }
 
     /// <summary>
+    /// Validates that the provided value is an unsigned integer.
+    /// </summary>
+    /// <param name="errorMessageMgr"></param>
+    /// <param name="dataName"></param>
+    /// <param name="value"></param>
+    /// <returns></returns>
+    public static string Uint(ErrorMessageMgr errorMessageMgr, string dataName, object value)
+    {
+        return Uint(dataName, value, errorMessageMgr.GetMessage(ErrorCode.Uint, dataName));
+    }
+
+    /// <summary>
+    /// Validates that the provided value is an unsigned integer.
+    /// </summary>
+    /// <param name="dataName"></param>
+    /// <param name="value"></param>
+    /// <param name="errorMessage"></param>
+    /// <returns></returns>
+    public static string Uint(string dataName, object value, string errorMessage)
+    {
+        if (value == null) return errorMessage;
+
+        if (value.GetType() != typeof(uint)) return errorMessage;
+
+        return string.Empty;
+    }
+
+    /// <summary>
     /// Validates that the provided value is a number: integer or double or float or BigInteger.
     /// </summary>
     /// <param name="dataName"></param>
@@ -632,7 +697,7 @@ public partial class RuleValidator
     {
         if (value == null) return errorMessage;
 
-        if (value.GetType() != typeof(int) && value.GetType() != typeof(double) && value.GetType() != typeof(float) && value.GetType() != typeof(BigInteger)) return errorMessage;
+        if (value.GetType() != typeof(int) && value.GetType() != typeof(uint) && value.GetType() != typeof(double) && value.GetType() != typeof(float) && value.GetType() != typeof(BigInteger)) return errorMessage;
 
         return string.Empty;
     }

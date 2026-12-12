@@ -1,4 +1,23 @@
-﻿## 0.4.0 Release (2026-11-11)
+﻿## 0.5.0 Release (2026-12-12)
+
+-New validation available:
+FirstCharLetter	           Check that the first char of the string is a letter, upper or lower.
+Uint                       Check that the object value is an unsigned integer.
+
+-New chain validation available:
+AddFirstCharLetter
+
+-Improvements:
+	ValidateMinOne()       If one rule at least is ok, no error, return an empty message.
+	
+-Languages:
+Added new language for error messages:   
+Bengali
+
+-90 unit tests.
+
+
+## 0.4.0 Release (2026-11-11)
 
 -New validation available:
 True                       Check that the bool value is true.
@@ -17,7 +36,6 @@ Added new language for error messages:  English-American, Danish.
 
 
 -78 unit tests.
-
 
 ## 0.3.0 Release (2026-11-03)
 

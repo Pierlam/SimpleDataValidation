@@ -1,12 +1,12 @@
 # What is SimpleDataValidation?
 
-SimpleDataValidation is an open-source .NET library designed to validate data in a simple and intuitive way.
+A library designed to validate data in a simple and intuitive way.
 
-It provides more than 30 built-in validation functions to check data types, lengths, formats, and much more. These include NotNull, Length, StartsWith, Email, IBAN, and CreditCardNumber.
+It provides more than 30 built-in validation functions to check data types, lengths, formats, and much more. These include NotNull, Length, StartsWith, Email, IBAN, and CreditCardNumber. More than 10 languages are available for error messages.
 
 The library is written in C# and developed using Visual Studio 2026. It targets both .NET 8 and .NET 10.
 
-The codebase is covered by 78 unit tests to ensure reliability and prevent regressions as new features and improvements are introduced.
+The codebase is covered by 90 unit tests to ensure reliability and prevent regressions as new features and improvements are introduced.
 
 # A quick example
 
@@ -39,7 +39,7 @@ The following examples show some common scenarios:
 ```
 using SimpleDataValidation;
 
-//--Validate that the string value contains a text, it is not null, not empty and without any whitespace.
+//--Validate that the string value contains a text, it is not null, not empty and not only whitespaces
 errMsg = V.Text("Name", "John");
 
 if(V.Error(errMsg))
@@ -60,6 +60,18 @@ The Name value is correct!
 -> errorMessage: Name must be at least 8 characters long
 ```
 
+
+In multithreaded environments, it is stronlgy recommanded to use VInst in place of V.
+
+```
+VInst vInst = V.CreateInst();
+errMsg = vInst.NotNull("field", null);
+ -> "field is required"
+```
+
+See the end of this document for instructions on how to use it. 
+
+ 
 # Another way to validate data
 
 You can also chain validation methods to perform multiple checks on the same data value.
@@ -86,7 +98,7 @@ The library provides a wide range of validation methods to check data types, len
 
 ## Available validation methods
 
-List of Available Direct Validation Methods:
+List of Available Direct Validation Functions:
 
 ```
 True                       Check that the bool value is true.
@@ -112,6 +124,7 @@ NotContainsCaseInsensitive Check that the string does not contain the provided s
 
 FirstCharIn                Check that the first char of the string is one of provided chars.
 FirstCharNotIn             Check that the first char of the string is not one of provided chars.
+FirstCharLetter	           Check that the first char of the string is a letter, upper or lower.
 
 MinLength                  Check that the string value has a minimum length.
 MaxLength                  Check that the string value has a maximum length.
@@ -124,8 +137,11 @@ EmailStrict                Check that the email format is valid , more strict bu
  
 Bool                       Check that the object value is a boolean.
 Int                        Check that the object value is an integer.
-Number                     Check that the object value is a number: integer, double, float or BigInteger.
+Uint                       Check that the object value is an unsigned integer.
+Number                     Check that the object value is a number: integer, unint, double, float or BigInteger.
 String                     Check that the object value is a string.
+
+Equals                     Check that a string or dateTime value equals the specified value.
 
 FormatDate                 Check that the string match the provided (one or more) date format.
 
@@ -134,7 +150,7 @@ BankCardNumber             Check that the string is a valid bank card number.
 ```
 
 
-List of available Chained validation Methods:
+List of available Chained validation Functions:
 
 ```
 AddTrue
@@ -144,6 +160,7 @@ AddNotNull
 AddNotNullOrEmpty
 AddNotNullOrWhiteSpace
 AddText
+AddEquals                For string ad dateTime types.
 
 AddStartsWith
 AddStartsWithCaseInsensitive
@@ -156,6 +173,7 @@ AddNotContainsCaseInsensitive
 
 AddFirstCharIn
 AddFirstCharNotIn
+AddFirstCharLetter
 
 AddMinLength
 AddMaxLength
@@ -164,20 +182,40 @@ AddExactLength
 AddBankCardNumber
 ```
 
+List of Validate Functions:
+
+Placed at the end of a chain rules validation.
+
+```
+Validate():
+  All rules have to be validated:
+  Will concatenate all occuring error messages
+
+
+Validate(ValidOptions.StopOnFirstError):
+  Stop the chain validation on the first error.
+  Will return all concatenated error messages.
+
+ValidateMinOne():
+  Only one rule have to be validated.
+  It's like an OR boolean operator between every rules.
+  
+```
+
 ## Error Messages
 
-Error messages are available in the following languages: English (US), English (UK), French, Spanish, German, Italian, Danish, Portuguese, Brazilian Portuguese, Chinese, and Hindi.
+Error messages are available in the following languages: English (US), English (UK), French, Spanish, German, Italian, Danish, Portuguese, Brazilian Portuguese, Chinese, Hindi and Bengali.
 
 You can also customize error messages for each validation method by passing your own message as a parameter.
 
 The default language for error messages is English (en-en).
 ```
-string nameValue = null;
-errMsg = V.NotNull("Name",nameValue, "The name is mandatory!");
+string value = null;
+errMsg = V.NotNull("Name", value, "The name value is mandatory!");
 Console.WriteLine($"-> errorMessage: {errMsg}");
 
 // will display the following error message:
--> errorMessage: The name is mandatory!
+-> errorMessage: The name is required
 ```
 
 You can change the language used for error messages by calling the SetLanguage method of the V class and passing the desired language code as a parameter.
@@ -195,6 +233,8 @@ You can change the language used for error messages by calling the SetLanguage m
 "pt-br"  Brazilian Portuguese
 "zh-cn"  Chinese
 "hi-in"  Hindi 
+"bn-bd"  Bengali
+
 
 // example: Set the language for error messages to be in French
 V.SetLanguage("fr-fr");
@@ -337,6 +377,10 @@ errMsg = V.Define("field", "johnjohn").AddMinLength(10).AddMaxLength(5).Validate
 // will stop on the first error, so the max length validation will not be executed
 errMsg = V.Define("field", "johnjohn").AddMinLength(10).AddMaxLength(4).Validate(ValidOptions.StopOnFirstError);
   -> errMsg contains only the first error: "field must be at least 10 characters long"
+
+// the last rule is ok, others are wrong, so not an error, it's like a boolean OR
+errMsg = V.Define("field", "john").AddEquals("louis").AddEquals("franck").AddEquals("john").ValidateMinOne();
+
 ```
 
 ## Use an instance in place of V
@@ -382,7 +426,7 @@ https://github.com/Pierlam/SimpleDataValidation/
 
 Have any comments or questions? Would you like to request a new feature?
 
-The error messages were generated using AI, so some of them may be incorrect or unclear. If you notice any issues, please let me know so I can fix them.
+It is possible that some error messages may be incorrect or unclear. If you notice any issues, please let me know so I can fix them.
 
 Feel free to send me an email at:
 
