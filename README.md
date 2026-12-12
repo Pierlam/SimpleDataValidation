@@ -196,7 +196,7 @@ ValidateMinOne():
 
 ## Error Messages
 
-Error messages are available in the following languages: English (US), English (UK), French, Spanish, German, Italian, Danish, Portuguese, Brazilian Portuguese, Chinese, and Hindi.
+Error messages are available in the following languages: English (US), English (UK), French, Spanish, German, Italian, Danish, Portuguese, Brazilian Portuguese, Chinese, Hindi and Bengali.
 
 You can also customize error messages for each validation method by passing your own message as a parameter.
 
@@ -225,6 +225,8 @@ You can change the language used for error messages by calling the SetLanguage m
 "pt-br"  Brazilian Portuguese
 "zh-cn"  Chinese
 "hi-in"  Hindi 
+"bn-bd"  Bengali
+
 
 // example: Set the language for error messages to be in French
 V.SetLanguage("fr-fr");

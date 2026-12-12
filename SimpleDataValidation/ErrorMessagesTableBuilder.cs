@@ -643,4 +643,49 @@ internal class ErrorMessagesTableBuilder
         return tableErrorMsg;
     }
 
+    static Dictionary<string, string> Build_nl()
+    {
+        string lang = "nl.";
+        Dictionary<string, string> tableErrorMsg = new Dictionary<string, string>
+        {
+            { lang + ErrorCode.True, "{0} moet waar zijn" },
+            { lang + ErrorCode.False, "{0} moet onwaar zijn" },
+            { lang + ErrorCode.Null, "{0} moet nul zijn" },
+            { lang + ErrorCode.NotNull, "{0} is verplicht" },
+            { lang + ErrorCode.NotNullOrEmpty, "{0} is verplicht" },
+            { lang + ErrorCode.NotNullOrWhiteSpace, "{0} is verplicht" },
+
+            { lang + ErrorCode.Letters, "{0} moet alleen letters bevatten" },
+            { lang + ErrorCode.Digits, "{0} moet alleen cijfers bevatten" },
+            { lang + ErrorCode.LettersDigitsUnderscore, "{0} mag alleen letters, cijfers of onderstrepingsteken bevatten" },
+
+            { lang + ErrorCode.StartsWith, "{0} moet beginnen met: {1}" },
+            { lang + ErrorCode.EndsWith, "{0} moet eindigen met: {1}" },
+            { lang + ErrorCode.Contains, "{0} moet bevatten: {1}" },
+            { lang + ErrorCode.NotContains, "{0} mag niet bevatten: {1}" },
+            { lang + ErrorCode.FirstCharIn, "{0} eerste teken moet een van deze zijn: {1}" },
+            { lang + ErrorCode.FirstCharNotIn, "{0} eerste teken mag niet een van deze zijn: {1}" },
+
+            { lang + ErrorCode.BetweenLength, "{0} lengte moet tussen {1} en {2} tekens zijn" },
+            { lang + ErrorCode.MinLength, "{0} moet minimaal {1} tekens lang zijn" },
+            { lang + ErrorCode.MaxLength, "{0} mag niet langer zijn dan {1} tekens" },
+            { lang + ErrorCode.ExactLength, "{0} moet exact {1} tekens lang zijn" },
+
+            { lang + ErrorCode.Bool, "{0} moet een booleaan zijn" },
+            { lang + ErrorCode.Int, "{0} moet een geheel getal zijn" },
+            { lang + ErrorCode.Uint, "{0} moet een geheel getal zonder teken zijn" },
+            { lang + ErrorCode.Number, "{0} moet een getal zijn" },
+            { lang + ErrorCode.String, "{0} moet een tekenreeks zijn" },
+            { lang + ErrorCode.EqualsString, "{0} moet gelijk zijn aan: {1}" },
+            { lang + ErrorCode.EqualsDate, "{0} moet gelijk zijn aan de opgegeven datum: {1}" },
+            { lang + ErrorCode.FormatDate, "{0} moet een geldige datum zijn" },
+
+            { lang + ErrorCode.Email, "{0} moet een geldig e-mailadres zijn" },
+            { lang + ErrorCode.BankIban, "{0} moet een geldige IBAN zijn" },
+            { lang + ErrorCode.BankCardNumber, "{0} moet een geldig kaartnummer zijn" },
+        };
+
+        return tableErrorMsg;
+    }
+
 }
