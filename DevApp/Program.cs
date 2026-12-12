@@ -45,8 +45,20 @@ void TestDates()
     Console.WriteLine("Date validation: " + dt.ToShortDateString());
 }
 
+void TestIntValue()
+{
+    int a = 12;
+    string s = "";
+    string errMsg;
+
+    // gérer le cas la string est un int
+    errMsg = V.Int("field", "12");
+    Console.WriteLine("Int validation: " + errMsg);
+}
+
 //========MAIN:
 Console.WriteLine("=> Dev lib SimpleDataValidation:");
 
+TestIntValue();
 
-TestDates();
+//TestDates();

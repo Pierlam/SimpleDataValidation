@@ -271,7 +271,7 @@ public partial class V
     /// <param name="dataName"></param>
     /// <param name="value"></param>
     /// <returns></returns>
-    public static string Int(string dataName, object value) => _defaultInst.Int(dataName, value);    
+    public static string Int(string dataName, object value) => _defaultInst.Int(dataName, value);
 
     /// <summary>
     /// Validates that the provided value is an integer.
