@@ -86,7 +86,13 @@ internal class ErrorMessagesTableBuilder
         // bengali
         if (lang.Equals("bn-bd", StringComparison.OrdinalIgnoreCase))
         {
-            return Build_bn();
+            return Build_bn_bd();
+        }
+
+        // dutch
+        if (lang.Equals("nl-nl", StringComparison.OrdinalIgnoreCase))
+        {
+            return Build_nl();
         }
 
         throw new NotImplementedException("Language '"+lang+"' not found in the error message table");
@@ -286,6 +292,8 @@ internal class ErrorMessagesTableBuilder
         string lang = "es-es.";
         Dictionary<string, string> tableErrorMsg = new Dictionary<string, string>
         {
+            { lang + ErrorCode.True, "{0} debe ser verdadero" },
+            { lang + ErrorCode.False, "{0} debe ser falso" },
             { lang + ErrorCode.Null, "{0} debe ser nulo" },
             { lang + ErrorCode.NotNull, "{0} es obligatorio" },
             { lang + ErrorCode.NotNullOrEmpty, "{0} es obligatorio" },
@@ -598,9 +606,9 @@ internal class ErrorMessagesTableBuilder
         return tableErrorMsg;
     }
 
-    static Dictionary<string, string> Build_bn()
+    static Dictionary<string, string> Build_bn_bd()
     {
-        string lang = "bn.";
+        string lang = "bn-bd.";
         Dictionary<string, string> tableErrorMsg = new Dictionary<string, string>
         {
             { lang + ErrorCode.True, "{0} সত্য হতে হবে" },
@@ -643,6 +651,12 @@ internal class ErrorMessagesTableBuilder
         return tableErrorMsg;
     }
 
+    /// <summary>
+    /// • nl : Le néerlandais en général (sans distinction de pays).
+    /// • nl-NL : Le néerlandais des Pays-Bas(souvent appelé « hollandais »).
+    /// • nl-BE : Le néerlandais de Belgique(le flamand).
+    /// </summary>
+    /// <returns></returns>
     static Dictionary<string, string> Build_nl()
     {
         string lang = "nl.";

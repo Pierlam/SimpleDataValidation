@@ -1,4 +1,20 @@
-﻿## 0.5.0 Release (2026-12-12)
+﻿## 0.6.0 Release (2027-XX-XX)
+
+-bug fixing: Netherland translation was not reacheable.
+
+-New validation available:
+
+-New chain validation available:
+
+-Improvements:
+
+-Languages:
+Added new language for error messages:   
+
+
+-90 unit tests.
+
+## 0.5.0 Release (2026-12-12)
 
 -New validation available:
 FirstCharLetter	           Check that the first char of the string is a letter, upper or lower.

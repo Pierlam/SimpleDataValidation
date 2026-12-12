@@ -421,6 +421,10 @@ Github source repository:
 
 https://github.com/Pierlam/SimpleDataValidation/
 
+More help on wiki pages:
+
+https://github.com/Pierlam/SimpleDataValidation/wiki/SimpleDataValidation-%E2%80%90-Home
+
 
 ## Contact 
 
