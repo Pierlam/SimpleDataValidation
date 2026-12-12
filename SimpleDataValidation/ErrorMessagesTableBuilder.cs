@@ -117,6 +117,7 @@ internal class ErrorMessagesTableBuilder
 
             { lang + ErrorCode.Bool, "{0} must be a boolean" },
             { lang + ErrorCode.Int, "{0} must be an integer" },
+            { lang + ErrorCode.Uint, "{0} must be an unsigned integer" },
             { lang + ErrorCode.Number, "{0} must be a number" },
             { lang + ErrorCode.String, "{0} must be a string" },
 
@@ -164,6 +165,7 @@ internal class ErrorMessagesTableBuilder
 
             { lang + ErrorCode.Bool, "{0} must be a Boolean value" },
             { lang + ErrorCode.Int, "{0} must be an integer" },
+            { lang + ErrorCode.Uint, "{0} must be an unsigned integer" },
             { lang + ErrorCode.Number, "{0} must be a number" },
             { lang + ErrorCode.String, "{0} must be a string" },
             { lang + ErrorCode.EqualsString, "{0} must be equal to: {1}" },
@@ -208,6 +210,7 @@ internal class ErrorMessagesTableBuilder
 
             { lang + ErrorCode.Bool, "{0} deve essere un valore booleano" },
             { lang + ErrorCode.Int, "{0} deve essere un numero intero" },
+            { lang + ErrorCode.Uint, "{0} deve essere un numero intero senza segno" },
             { lang + ErrorCode.Number, "{0} deve essere un numero" },
             { lang + ErrorCode.String, "{0} deve essere una stringa" },
             { lang + ErrorCode.EqualsString, "{0} deve essere uguale a: {1}" },
@@ -255,6 +258,7 @@ internal class ErrorMessagesTableBuilder
 
             { lang + ErrorCode.Bool, "{0} muss ein boolescher Wert sein" },
             { lang + ErrorCode.Int, "{0} muss eine ganze Zahl sein" },
+            { lang + ErrorCode.Uint, "{0} muss eine vorzeichenlose ganze Zahl sein" },
             { lang + ErrorCode.Number, "{0} muss eine Zahl sein" },
             { lang + ErrorCode.String, "{0} muss eine Zeichenkette sein" },
             { lang + ErrorCode.EqualsString, "{0} muss gleich sein mit: {1}" },
@@ -299,6 +303,7 @@ internal class ErrorMessagesTableBuilder
 
             { lang + ErrorCode.Bool, "{0} debe ser un valor booleano" },
             { lang + ErrorCode.Int, "{0} debe ser un número entero" },
+            { lang + ErrorCode.Uint, "{0} debe ser un número entero sin signo" },
             { lang + ErrorCode.Number, "{0} debe ser un número" },
             { lang + ErrorCode.String, "{0} debe ser una cadena de texto" },
             { lang + ErrorCode.EqualsString, "{0} debe ser igual a: {1}" },
@@ -344,6 +349,7 @@ internal class ErrorMessagesTableBuilder
 
             { lang + ErrorCode.Bool, "{0} doit être une valeur booléenne" },
             { lang + ErrorCode.Int, "{0} doit être un entier" },
+            { lang + ErrorCode.Uint, "{0} doit être un entier non signé" },
             { lang + ErrorCode.Number, "{0} doit être un nombre" },
             { lang + ErrorCode.String, "{0} doit être une chaîne de caractères" },
             { lang + ErrorCode.EqualsString, "{0} doit être égal à : {1}" },
@@ -391,6 +397,7 @@ internal class ErrorMessagesTableBuilder
 
             { lang + ErrorCode.Bool, "{0} 必须是布尔值" },
             { lang + ErrorCode.Int, "{0} 必须是整数" },
+            { lang + ErrorCode.Uint, "{0} 必须是无符号整数" },
             { lang + ErrorCode.Number, "{0} 必须是数字" },
             { lang + ErrorCode.String, "{0} 必须是字符串" },
             { lang + ErrorCode.EqualsString, "{0} 必须等于：{1}" },
@@ -433,6 +440,7 @@ internal class ErrorMessagesTableBuilder
 
             { lang + ErrorCode.Bool, "{0} एक बूलियन मान होना चाहिए" },
             { lang + ErrorCode.Int, "{0} एक पूर्णांक होना चाहिए" },
+            { lang + ErrorCode.Uint, "{0} एक हस्ताक्षरित पूर्णांक होना चाहिए" },
             { lang + ErrorCode.Number, "{0} एक संख्या होनी चाहिए" },
             { lang + ErrorCode.String, "{0} एक स्ट्रिंग होनी चाहिए" },
             { lang + ErrorCode.EqualsString, "{0} इसके बराबर होना चाहिए: {1}" },
@@ -477,6 +485,7 @@ internal class ErrorMessagesTableBuilder
 
             { lang + ErrorCode.Bool, "{0} deve ser um valor booleano" },
             { lang + ErrorCode.Int, "{0} deve ser um número inteiro" },
+            { lang + ErrorCode.Uint, "{0} deve ser um número inteiro sem sinal" },
             { lang + ErrorCode.Number, "{0} deve ser um número" },
             { lang + ErrorCode.String, "{0} deve ser uma cadeia de caracteres" },
             { lang + ErrorCode.EqualsString, "{0} deve ser igual a: {1}" },
@@ -521,6 +530,7 @@ internal class ErrorMessagesTableBuilder
 
             { lang + ErrorCode.Bool, "{0} deve ser um valor booleano" },
             { lang + ErrorCode.Int, "{0} deve ser um número inteiro" },
+            { lang + ErrorCode.Uint, "{0} deve ser um número inteiro sem sinal" },
             { lang + ErrorCode.Number, "{0} deve ser um número" },
             { lang + ErrorCode.String, "{0} deve ser uma string" },
             { lang + ErrorCode.EqualsString, "{0} deve ser igual a: {1}" },
@@ -565,6 +575,7 @@ internal class ErrorMessagesTableBuilder
 
             { lang + ErrorCode.Bool, "{0} skal være en boolesk værdi" },
             { lang + ErrorCode.Int, "{0} skal være et heltal" },
+            { lang + ErrorCode.Uint, "{0} skal være et usigneret heltal" },
             { lang + ErrorCode.Number, "{0} skal være et tal" },
             { lang + ErrorCode.String, "{0} skal være en tekststreng" },
             { lang + ErrorCode.EqualsString, "{0} skal være lig med: {1}" },

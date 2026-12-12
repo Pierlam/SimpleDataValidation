@@ -48,6 +48,8 @@ public enum ErrorCode
 
     Int,
 
+    Uint,
+
     Number,
 
 

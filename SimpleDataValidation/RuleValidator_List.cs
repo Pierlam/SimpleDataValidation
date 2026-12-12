@@ -648,6 +648,34 @@ public partial class RuleValidator
     }
 
     /// <summary>
+    /// Validates that the provided value is an unsigned integer.
+    /// </summary>
+    /// <param name="errorMessageMgr"></param>
+    /// <param name="dataName"></param>
+    /// <param name="value"></param>
+    /// <returns></returns>
+    public static string Uint(ErrorMessageMgr errorMessageMgr, string dataName, object value)
+    {
+        return Uint(dataName, value, errorMessageMgr.GetMessage(ErrorCode.Uint, dataName));
+    }
+
+    /// <summary>
+    /// Validates that the provided value is an unsigned integer.
+    /// </summary>
+    /// <param name="dataName"></param>
+    /// <param name="value"></param>
+    /// <param name="errorMessage"></param>
+    /// <returns></returns>
+    public static string Uint(string dataName, object value, string errorMessage)
+    {
+        if (value == null) return errorMessage;
+
+        if (value.GetType() != typeof(uint)) return errorMessage;
+
+        return string.Empty;
+    }
+
+    /// <summary>
     /// Validates that the provided value is a number: integer or double or float or BigInteger.
     /// </summary>
     /// <param name="dataName"></param>

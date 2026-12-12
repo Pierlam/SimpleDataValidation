@@ -283,6 +283,23 @@ public partial class V
     public static string Int(string dataName, object value, string errorMessage) => _defaultInst.Int(dataName, value, errorMessage);
 
     /// <summary>
+    /// Validates that the provided value is an unsigned integer.
+    /// </summary>
+    /// <param name="dataName"></param>
+    /// <param name="value"></param>
+    /// <returns></returns>
+    public static string Uint(string dataName, object value) => _defaultInst.Uint(dataName, value);
+
+    /// <summary>
+    /// Validates that the provided value is an unsigned integer.
+    /// </summary>
+    /// <param name="dataName"></param>
+    /// <param name="value"></param>
+    /// <param name="errorMessage"></param>
+    /// <returns></returns>
+    public static string Uint(string dataName, object value, string errorMessage) => _defaultInst.Uint(dataName, value, errorMessage);
+
+    /// <summary>
     /// Validates that the provided value is a number: int or double or real.
     /// </summary>
     /// <param name="dataName"></param>
