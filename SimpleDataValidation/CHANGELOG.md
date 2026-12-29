@@ -5,6 +5,9 @@
 	Some translations were missing.
 	
 -New validation available:
+StrToInt                   Check that the string value is an integer.
+StrToUInt                  Check that the string value is an unsigned integer.
+StrToNumber                Check that the string value is a number (int, uint, double). Accept comma and dot for decimal separator.
 
 -New chain validation available:
 
@@ -14,7 +17,7 @@
 Added new language for error messages:   
 
 
--90 unit tests.
+-93 unit tests.
 
 ## 0.5.0 Release (2026-12-12)
 

@@ -590,6 +590,37 @@ public partial class VInst
         return RuleValidator.String(dataName, value, errorMessage);
     }
 
+    public string StrToInt(string dataName, string value)
+    {
+        return RuleValidator.StrToInt(_errorMessageMgr, dataName, value);
+    }
+
+    public string StrToInt(string dataName, string value, string errorMessage)
+    {
+        return RuleValidator.StrToInt(dataName, value, errorMessage);
+    }
+
+    public string StrToUint(string dataName, string value)
+    {
+        return RuleValidator.StrToUint(_errorMessageMgr, dataName, value);
+    }
+
+    public string StrToUint(string dataName, string value, string errorMessage)
+    {
+        return RuleValidator.StrToUint(dataName, value, errorMessage);
+    }
+
+    public string StrToNumber(string dataName, string value)
+    {
+        return RuleValidator.StrToNumber(_errorMessageMgr, dataName, value);
+    }
+
+    public string StrToNumber(string dataName, string value, string errorMessage)
+    {
+        return RuleValidator.StrToNumber(dataName, value, errorMessage);
+    }
+
+
     public string FormatDate(string dataName, string value, string format)
     {
         return RuleValidator.FormatDate(_errorMessageMgr, dataName, value, format);

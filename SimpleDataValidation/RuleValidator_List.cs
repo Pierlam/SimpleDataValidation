@@ -729,6 +729,40 @@ public partial class RuleValidator
         return string.Empty;
     }
 
+    public static string StrToInt(ErrorMessageMgr errorMessageMgr, string dataName, string value)
+    {
+        return StrToInt(dataName, value, errorMessageMgr.GetMessage(ErrorCode.StrToInt, dataName));
+    }
+
+    public static string StrToInt(string dataName, string value, string errorMessage)
+    {
+        if (!int.TryParse(value, out int valueInt)) return errorMessage;
+        return string.Empty;
+    }
+
+    public static string StrToUint(ErrorMessageMgr errorMessageMgr, string dataName, string value)
+    {
+        return StrToUint(dataName, value, errorMessageMgr.GetMessage(ErrorCode.StrToUint, dataName));
+    }
+
+    public static string StrToUint(string dataName, string value, string errorMessage)
+    {
+        if (!uint.TryParse(value, out uint valueUint)) return errorMessage;
+        return string.Empty;
+    }
+
+    public static string StrToNumber(ErrorMessageMgr errorMessageMgr, string dataName, string value)
+    {
+        return StrToNumber(dataName, value, errorMessageMgr.GetMessage(ErrorCode.StrToNumber, dataName));
+    }
+
+    public static string StrToNumber(string dataName, string value, string errorMessage)
+    {
+        // decimal separator: accept both: , and .
+        if (!double.TryParse(value, CultureInfo.InvariantCulture,out double valueDouble)) return errorMessage;
+        return string.Empty;
+    }
+
     /// <summary>
     /// Check the format of the date, on one format.
     /// exp: dd/MM/YYYY

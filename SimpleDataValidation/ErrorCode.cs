@@ -55,6 +55,10 @@ public enum ErrorCode
 
     String,
 
+    StrToInt,
+    StrToUint,
+     StrToNumber,
+
     EqualsString,
     EqualsDate,
 

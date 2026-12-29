@@ -333,6 +333,18 @@ public partial class V
     /// <returns></returns>
     public static string String(string dataName, object value, string errorMessage) => _defaultInst.String(dataName, value, errorMessage);
 
+    public static string StrToInt(string dataName, string value) => _defaultInst.StrToInt(dataName, value);
+
+    public static string StrToInt(string dataName, string value, string errorMessage) => _defaultInst.StrToInt(dataName, value, errorMessage);
+
+    public static string StrToUint(string dataName, string value) => _defaultInst.StrToUint(dataName, value);
+
+    public static string StrToUint(string dataName, string value, string errorMessage) => _defaultInst.StrToUint(dataName, value, errorMessage);
+
+    public static string StrToNumber(string dataName, string value) => _defaultInst.StrToNumber(dataName, value);
+
+    public static string StrToNumber(string dataName, string value, string errorMessage) => _defaultInst.StrToNumber(dataName, value, errorMessage);
+
     public static string FormatDate(string dataName, string value, string format) => _defaultInst.FormatDate(dataName, value, format);
 
     public static string FormatDate(string dataName, string value, string format, string errorMessage) => _defaultInst.FormatDate(dataName, value, format, errorMessage);

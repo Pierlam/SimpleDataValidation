@@ -6,7 +6,7 @@ It provides more than 30 built-in validation functions to check data types, leng
 
 The library is written in C# and developed using Visual Studio 2026. It targets both .NET 8 and .NET 10.
 
-The codebase is covered by 90 unit tests to ensure reliability and prevent regressions as new features and improvements are introduced.
+The codebase is covered by 93 unit tests to ensure reliability and prevent regressions as new features and improvements are introduced.
 
 # A quick example
 
@@ -141,6 +141,10 @@ Uint                       Check that the object value is an unsigned integer.
 Number                     Check that the object value is a number: integer, unint, double, float or BigInteger.
 String                     Check that the object value is a string.
 
+StrToInt                   Check that the string value is an integer.
+StrToUInt                  Check that the string value is an unsigned integer.
+StrToNumber                Check that the string value is a number (int, uint, double). Accept comma and dot for decimal separator.
+
 Equals                     Check that a string or dateTime value equals the specified value.
 
 FormatDate                 Check that the string match the provided (one or more) date format.
@@ -222,22 +226,26 @@ You can change the language used for error messages by calling the SetLanguage m
 
 ```
 // list of available languages:
-"en-en"  English    -The default language-
-"en-us"  American 
-"fr-fr"  French
-"es-es"  Spanish
-"de-de"  German
-"it-it"  Italian
-"da-dk"  Danish
-"pt-pt"  Portuguese
-"pt-br"  Brazilian Portuguese
-"zh-cn"  Chinese
-"hi-in"  Hindi 
-"bn-bd"  Bengali
-
+"en-EN"  English    -The default language-
+"en-US"  American 
+"fr-FR"  French
+"es-ES"  Spanish
+"de-DE"  German
+"it-IT"  Italian
+"da-DK"  Danish
+"pt-PT"  Portuguese
+"pt-BR"  Brazilian Portuguese
+"zh-CN"  Chinese
+"hi-IN"  Hindi 
+"bn-BD"  Bengali
+"nl"     Dutch
 
 // example: Set the language for error messages to be in French
-V.SetLanguage("fr-fr");
+V.SetLanguage("fr-FR");
+
+// example: Set the language for error messages to be in Brazilian
+V.SetLanguage("pt-BR");
+
 ```
 
 You can also choose whether error messages should end with a period by calling the SetEndMessageDot method of the V class.
@@ -284,6 +292,22 @@ errMsg = V.StartsWith("field", "hello", "hgj");  -> ok, errMsg will be empty
 
 // Check that the  first char of the value 'hello' is one of 'xyz'.
 errMsg = V.FirstCharIn("field", "hello", "xyz");  -> error! 
+```
+
+## Check content
+
+Do some checks on a string value.
+
+```
+// Check that the string is an integer
+errMsg = V.StrToInt("field", "12");  -> ok, errMsg will be empty
+
+// Check that the string is an integer
+errMsg = V.StrToInt("field", "fgh");  -> error!
+
+// Check that the string is a number; both , and . are accepter
+errMsg = V.StrToInt("field", "12,56");  -> ok, errMsg will be empty
+errMsg = V.StrToInt("field", "300.59");  -> ok, errMsg will be empty
 ```
 
 ## Check date 

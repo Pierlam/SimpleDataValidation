@@ -90,7 +90,7 @@ internal class ErrorMessagesTableBuilder
         }
 
         // dutch
-        if (lang.Equals("nl-nl", StringComparison.InvariantCultureIgnoreCase))
+        if (lang.Equals("nl", StringComparison.InvariantCultureIgnoreCase))
         {
             return Build_nl();
         }
@@ -137,6 +137,10 @@ internal class ErrorMessagesTableBuilder
             { lang + ErrorCode.Uint, "{0} must be an unsigned integer" },
             { lang + ErrorCode.Number, "{0} must be a number" },
             { lang + ErrorCode.String, "{0} must be a string" },
+
+            { lang + ErrorCode.StrToInt, "{0} must be an integer" },
+            { lang + ErrorCode.StrToUint, "{0} must be an unsigned integer" },
+            { lang + ErrorCode.StrToNumber, "{0} must be a number" },
 
             { lang + ErrorCode.EqualsString, "{0} must be equal to: {1}" },
             { lang + ErrorCode.EqualsDate, "{0} must be equal to the specified date: {1}" },
@@ -191,6 +195,11 @@ internal class ErrorMessagesTableBuilder
             { lang + ErrorCode.Uint, "{0} must be an unsigned integer" },
             { lang + ErrorCode.Number, "{0} must be a number" },
             { lang + ErrorCode.String, "{0} must be a string" },
+
+            { lang + ErrorCode.StrToInt, "{0} must be an integer" },
+            { lang + ErrorCode.StrToUint, "{0} must be an unsigned integer" },
+            { lang + ErrorCode.StrToNumber, "{0} must be a number" },
+
             { lang + ErrorCode.EqualsString, "{0} must be equal to: {1}" },
             { lang + ErrorCode.EqualsDate, "{0} must be equal to the specified date: {1}" },
             { lang + ErrorCode.FormatDate, "{0} must be a valid date" },
@@ -242,6 +251,11 @@ internal class ErrorMessagesTableBuilder
             { lang + ErrorCode.Uint, "{0} deve essere un numero intero senza segno" },
             { lang + ErrorCode.Number, "{0} deve essere un numero" },
             { lang + ErrorCode.String, "{0} deve essere una stringa" },
+
+            { lang + ErrorCode.StrToInt, "{0} deve essere un numero intero" },
+            { lang + ErrorCode.StrToUint, "{0} deve essere un numero intero senza segno" },
+            { lang + ErrorCode.StrToNumber, "{0} deve essere un numero" },
+
             { lang + ErrorCode.EqualsString, "{0} deve essere uguale a: {1}" },
             { lang + ErrorCode.EqualsDate, "{0} deve essere uguale alla data specificata: {1}" },
 
@@ -296,6 +310,11 @@ internal class ErrorMessagesTableBuilder
             { lang + ErrorCode.Uint, "{0} muss eine vorzeichenlose ganze Zahl sein" },
             { lang + ErrorCode.Number, "{0} muss eine Zahl sein" },
             { lang + ErrorCode.String, "{0} muss eine Zeichenkette sein" },
+
+            { lang + ErrorCode.StrToInt, "{0} muss eine ganze Zahl sein" },
+            { lang + ErrorCode.StrToUint, "{0} muss eine vorzeichenlose ganze Zahl sein" },
+            { lang + ErrorCode.StrToNumber, "{0} muss eine Zahl sein" },
+
             { lang + ErrorCode.EqualsString, "{0} muss gleich sein mit: {1}" },
             { lang + ErrorCode.EqualsDate, "{0} muss gleich dem angegebenen Datum sein: {1}" },
 
@@ -349,6 +368,11 @@ internal class ErrorMessagesTableBuilder
             { lang + ErrorCode.Uint, "{0} debe ser un número entero sin signo" },
             { lang + ErrorCode.Number, "{0} debe ser un número" },
             { lang + ErrorCode.String, "{0} debe ser una cadena de texto" },
+
+            { lang + ErrorCode.StrToInt, "{0} debe ser un número entero" },
+            { lang + ErrorCode.StrToUint, "{0} debe ser un número entero sin signo" },
+            { lang + ErrorCode.StrToNumber, "{0} debe ser un número" },
+
             { lang + ErrorCode.EqualsString, "{0} debe ser igual a: {1}" },
             { lang + ErrorCode.EqualsDate, "{0} debe ser igual a la fecha especificada: {1}" },
 
@@ -397,6 +421,11 @@ internal class ErrorMessagesTableBuilder
             { lang + ErrorCode.Uint, "{0} doit être un entier non signé" },
             { lang + ErrorCode.Number, "{0} doit être un nombre" },
             { lang + ErrorCode.String, "{0} doit être une chaîne de caractères" },
+
+            { lang + ErrorCode.StrToInt, "{0} doit être un entier" },
+            { lang + ErrorCode.StrToUint, "{0} doit être un entier non signé" },
+            { lang + ErrorCode.StrToNumber, "{0} doit être un nombre" },
+
             { lang + ErrorCode.EqualsString, "{0} doit être égal à : {1}" },
             { lang + ErrorCode.EqualsDate, "{0} doit être égal à la date spécifiée : {1}" },
 
@@ -451,6 +480,11 @@ internal class ErrorMessagesTableBuilder
             { lang + ErrorCode.Uint, "{0} 必须是无符号整数" },
             { lang + ErrorCode.Number, "{0} 必须是数字" },
             { lang + ErrorCode.String, "{0} 必须是字符串" },
+
+            { lang + ErrorCode.StrToInt, "{0} 必须是整数" },
+            { lang + ErrorCode.StrToUint, "{0} 必须是无符号整数" },
+            { lang + ErrorCode.StrToNumber, "{0} 必须是数字" },
+
             { lang + ErrorCode.EqualsString, "{0} 必须等于：{1}" },
             { lang + ErrorCode.EqualsDate, "{0} 必须等于指定日期：{1}" },
             { lang + ErrorCode.FormatDate, "{0} 必须是有效的日期" },
@@ -503,6 +537,11 @@ internal class ErrorMessagesTableBuilder
             { lang + ErrorCode.Uint, "{0} एक हस्ताक्षरित पूर्णांक होना चाहिए" },
             { lang + ErrorCode.Number, "{0} एक संख्या होनी चाहिए" },
             { lang + ErrorCode.String, "{0} एक स्ट्रिंग होनी चाहिए" },
+
+            { lang + ErrorCode.StrToInt, "{0} एक पूर्णांक होना चाहिए" },
+            { lang + ErrorCode.StrToUint, "{0} एक हस्ताक्षरित पूर्णांक होना चाहिए" },
+            { lang + ErrorCode.StrToNumber, "{0} एक संख्या होनी चाहिए" },
+
             { lang + ErrorCode.EqualsString, "{0} इसके बराबर होना चाहिए: {1}" },
             { lang + ErrorCode.EqualsDate, "{0} निर्दिष्ट दिनांक के बराबर होना चाहिए: {1}" },
             { lang + ErrorCode.FormatDate, "{0} एक मान्य दिनांक होनी चाहिए" },
@@ -554,6 +593,11 @@ internal class ErrorMessagesTableBuilder
             { lang + ErrorCode.Uint, "{0} deve ser um número inteiro sem sinal" },
             { lang + ErrorCode.Number, "{0} deve ser um número" },
             { lang + ErrorCode.String, "{0} deve ser uma cadeia de caracteres" },
+
+            { lang + ErrorCode.StrToInt, "{0} deve ser um número inteiro" },
+            { lang + ErrorCode.StrToUint, "{0} deve ser um número inteiro sem sinal" },
+            { lang + ErrorCode.StrToNumber, "{0} deve ser um número" },
+
             { lang + ErrorCode.EqualsString, "{0} deve ser igual a: {1}" },
             { lang + ErrorCode.EqualsDate, "{0} deve ser igual à data especificada: {1}" },
             { lang + ErrorCode.FormatDate, "{0} deve ser uma data válida" },
@@ -605,6 +649,11 @@ internal class ErrorMessagesTableBuilder
             { lang + ErrorCode.Uint, "{0} deve ser um número inteiro sem sinal" },
             { lang + ErrorCode.Number, "{0} deve ser um número" },
             { lang + ErrorCode.String, "{0} deve ser uma string" },
+
+            { lang + ErrorCode.StrToInt, "{0} deve ser um número inteiro" },
+            { lang + ErrorCode.StrToUint, "{0} deve ser um número inteiro sem sinal" },
+            { lang + ErrorCode.StrToNumber, "{0} deve ser um número" },
+
             { lang + ErrorCode.EqualsString, "{0} deve ser igual a: {1}" },
             { lang + ErrorCode.EqualsDate, "{0} deve ser igual à data especificada: {1}" },
             { lang + ErrorCode.FormatDate, "{0} deve ser uma data válida" },
@@ -656,6 +705,11 @@ internal class ErrorMessagesTableBuilder
             { lang + ErrorCode.Uint, "{0} skal være et usigneret heltal" },
             { lang + ErrorCode.Number, "{0} skal være et tal" },
             { lang + ErrorCode.String, "{0} skal være en tekststreng" },
+
+            { lang + ErrorCode.StrToInt, "{0} skal være et heltal" },
+            { lang + ErrorCode.StrToUint, "{0} skal være et usigneret heltal" },
+            { lang + ErrorCode.StrToNumber, "{0} skal være et tal" },
+
             { lang + ErrorCode.EqualsString, "{0} skal være lig med: {1}" },
             { lang + ErrorCode.EqualsDate, "{0} skal være lig med den angivne dato: {1}" },
 
@@ -709,6 +763,11 @@ internal class ErrorMessagesTableBuilder
             { lang + ErrorCode.Uint, "{0} একটি স্বাক্ষরিত পূর্ণসংখ্যা হতে হবে" },
             { lang + ErrorCode.Number, "{0} একটি সংখ্যা হতে হবে" },
             { lang + ErrorCode.String, "{0} একটি স্ট্রিং হতে হবে" },
+
+            { lang + ErrorCode.StrToInt, "{0} একটি পূর্ণসংখ্যা হতে হবে" },
+            { lang + ErrorCode.StrToUint, "{0} একটি স্বাক্ষরিত পূর্ণসংখ্যা হতে হবে" },
+            { lang + ErrorCode.StrToNumber, "{0} একটি সংখ্যা হতে হবে" },
+
             { lang + ErrorCode.EqualsString, "{0} এর সমান হতে হবে: {1}" },
             { lang + ErrorCode.EqualsDate, "{0} নির্দিষ্ট তারিখের সমান হতে হবে: {1}" },
             { lang + ErrorCode.FormatDate, "{0} একটি বৈধ তারিখ হতে হবে" },
@@ -765,6 +824,11 @@ internal class ErrorMessagesTableBuilder
             { lang + ErrorCode.Uint, "{0} moet een geheel getal zonder teken zijn" },
             { lang + ErrorCode.Number, "{0} moet een getal zijn" },
             { lang + ErrorCode.String, "{0} moet een tekenreeks zijn" },
+
+            { lang + ErrorCode.StrToInt, "{0} moet een geheel getal zijn" },
+            { lang + ErrorCode.StrToUint, "{0} moet een geheel getal zonder teken zijn" },
+            { lang + ErrorCode.StrToNumber, "{0} moet een getal zijn" },
+
             { lang + ErrorCode.EqualsString, "{0} moet gelijk zijn aan: {1}" },
             { lang + ErrorCode.EqualsDate, "{0} moet gelijk zijn aan de opgegeven datum: {1}" },
             { lang + ErrorCode.FormatDate, "{0} moet een geldige datum zijn" },
