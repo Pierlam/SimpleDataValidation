@@ -194,7 +194,7 @@ Validate():
 
 Validate(ValidOptions.StopOnFirstError):
   Stop the chain validation on the first error.
-  Will return all concatenated error messages.
+  Will return the error message.
 
 ValidateMinOne():
   Only one rule have to be validated.

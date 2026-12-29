@@ -1,7 +1,9 @@
 ﻿## 0.6.0 Release (2027-XX-XX)
 
--bug fixing: Netherland translation was not reacheable.
-
+-bug fixing: 
+	Netherland translation was not reacheable.
+	Some translations were missing.
+	
 -New validation available:
 
 -New chain validation available:

@@ -19,78 +19,78 @@ internal class ErrorMessagesTableBuilder
     public static Dictionary<string, string> Build(string lang)
     {
         // build the table of error messages
-        if(lang.Equals("en-gb", StringComparison.OrdinalIgnoreCase))
+        if(lang.Equals("en-GB", StringComparison.InvariantCultureIgnoreCase))
         {
-            return Build_en_gb();
+            return Build_en_GB();
         }
 
-        if (lang.Equals("en-us", StringComparison.OrdinalIgnoreCase))
+        if (lang.Equals("en-US", StringComparison.InvariantCultureIgnoreCase))
         {
-            return Build_en_us();
+            return Build_en_US();
         }
 
         // french
-        if (lang.Equals("fr-fr", StringComparison.OrdinalIgnoreCase))
+        if (lang.Equals("fr-FR", StringComparison.InvariantCultureIgnoreCase))
         {
-            return Build_fr_fr();
+            return Build_fr_FR();
         }
 
         // spanish
-        if (lang.Equals("es-es", StringComparison.OrdinalIgnoreCase))
+        if (lang.Equals("es-ES", StringComparison.InvariantCultureIgnoreCase))
         {
-            return Build_es_es();
+            return Build_es_ES();
         }
 
         // german
-        if (lang.Equals("de-de", StringComparison.OrdinalIgnoreCase))
+        if (lang.Equals("de-DE", StringComparison.InvariantCultureIgnoreCase))
         {
-            return Build_de_de();
+            return Build_de_DE();
         }
 
         // italian
-        if (lang.Equals("it-it", StringComparison.OrdinalIgnoreCase))
+        if (lang.Equals("it-IT", StringComparison.InvariantCultureIgnoreCase))
         {
-            return Build_it_it();
+            return Build_it_IT();
         }
 
         // chinese
-        if (lang.Equals("zh-cn", StringComparison.OrdinalIgnoreCase))
+        if (lang.Equals("zh-CN", StringComparison.InvariantCultureIgnoreCase))
         {
-            return Build_zh_cn();
+            return Build_zh_CN();
         }
 
         // hindi
-        if (lang.Equals("hi-in", StringComparison.OrdinalIgnoreCase))
+        if (lang.Equals("hi-IN", StringComparison.InvariantCultureIgnoreCase))
         {
-            return Build_hi_in();
+            return Build_hi_IN();
         }
 
         // portuguese
-        if (lang.Equals("pt-pt", StringComparison.OrdinalIgnoreCase))
+        if (lang.Equals("pt-PT", StringComparison.InvariantCultureIgnoreCase))
         {
-            return Build_pt_pt();
+            return Build_pt_PT();
         }
 
         // brazilian portuguese
-        if (lang.Equals("pt-br", StringComparison.OrdinalIgnoreCase))
+        if (lang.Equals("pt-BR", StringComparison.InvariantCultureIgnoreCase))
         {
-            return Build_pt_br();
+            return Build_pt_BR();
         }
 
         // danish
-        if (lang.Equals("da-dk", StringComparison.OrdinalIgnoreCase))
+        if (lang.Equals("da-DK", StringComparison.InvariantCultureIgnoreCase))
         {
-            return Build_da_dk();
+            return Build_da_DK();
         }
 
         // bengali
-        if (lang.Equals("bn-bd", StringComparison.OrdinalIgnoreCase))
+        if (lang.Equals("bn-BD", StringComparison.InvariantCultureIgnoreCase))
         {
-            return Build_bn_bd();
+            return Build_bn_BD();
         }
 
         // dutch
-        if (lang.Equals("nl-nl", StringComparison.OrdinalIgnoreCase))
+        if (lang.Equals("nl-nl", StringComparison.InvariantCultureIgnoreCase))
         {
             return Build_nl();
         }
@@ -98,9 +98,13 @@ internal class ErrorMessagesTableBuilder
         throw new NotImplementedException("Language '"+lang+"' not found in the error message table");
     }
 
-    static Dictionary<string, string> Build_en_gb()
+    /// <summary>
+    /// en-GB : (English – United Kingdom).
+    /// </summary>
+    /// <returns></returns>
+    static Dictionary<string, string> Build_en_GB()
     {
-        string lang = "en-gb.";
+        string lang = BuildCodeLang("en-GB");
         Dictionary<string, string> tableErrorMsg = new Dictionary<string, string>
         {
             { lang + ErrorCode.True, "{0} must be true" },
@@ -114,13 +118,14 @@ internal class ErrorMessagesTableBuilder
             { lang + ErrorCode.Digits, "{0} must contains only digit" },
             { lang + ErrorCode.LettersDigitsUnderscore, "{0} must contains only letter, digit or underscore" },
 
+            { lang + ErrorCode.Contains, "{0} must contain: {1}" },
+            { lang + ErrorCode.NotContains, "{0} must not contain: {1}" },
+
             { lang + ErrorCode.StartsWith, "{0} must starts with: {1}" },
             { lang + ErrorCode.EndsWith, "{0} must ends with: {1}" },
             { lang + ErrorCode.FirstCharIn, "{0} first char must be in: {1}" },
             { lang + ErrorCode.FirstCharNotIn, "{0} first char must be not in: {1}" },
             { lang + ErrorCode.FirstCharLetter, "{0} first char must be a letter" },
-            { lang + ErrorCode.Contains, "{0} must contain: {1}" },
-            { lang + ErrorCode.NotContains, "{0} must not contain: {1}" },
 
             { lang + ErrorCode.BetweenLength, "{0} must be between {1} and {2} characters long" },
             { lang + ErrorCode.MinLength, "{0} must be at least {1} characters long" },
@@ -147,9 +152,13 @@ internal class ErrorMessagesTableBuilder
         return tableErrorMsg;
     }
 
-    static Dictionary<string, string> Build_en_us()
+    /// <summary>
+    /// en-US means English (United States) — American English.
+    /// </summary>
+    /// <returns></returns>
+    static Dictionary<string, string> Build_en_US()
     {
-        string lang = "en-us.";
+        string lang = BuildCodeLang("en-US");
         Dictionary<string, string> tableErrorMsg = new Dictionary<string, string>
         {
             { lang + ErrorCode.True, "{0} must be true" },
@@ -163,12 +172,14 @@ internal class ErrorMessagesTableBuilder
             { lang + ErrorCode.Digits, "{0} must contain only digits" },
             { lang + ErrorCode.LettersDigitsUnderscore, "{0} must contain only letters, digits, or underscores" },
 
-            { lang + ErrorCode.StartsWith, "{0} must start with: {1}" },
-            { lang + ErrorCode.EndsWith, "{0} must end with: {1}" },
             { lang + ErrorCode.Contains, "{0} must contain: {1}" },
             { lang + ErrorCode.NotContains, "{0} must not contain: {1}" },
+
+            { lang + ErrorCode.StartsWith, "{0} must start with: {1}" },
+            { lang + ErrorCode.EndsWith, "{0} must end with: {1}" },
             { lang + ErrorCode.FirstCharIn, "{0}'s first character must be one of: {1}" },
             { lang + ErrorCode.FirstCharNotIn, "{0}'s first character must not be one of: {1}" },
+            { lang + ErrorCode.FirstCharLetter, "{0} first char must be a letter" },
 
             { lang + ErrorCode.BetweenLength, "{0} must be between {1} and {2} characters long" },
             { lang + ErrorCode.MinLength, "{0} must be at least {1} characters long" },
@@ -192,9 +203,13 @@ internal class ErrorMessagesTableBuilder
         return tableErrorMsg;
     }
 
-    static Dictionary<string, string> Build_it_it()
+    /// <summary>
+    /// Italian (Italy)
+    /// </summary>
+    /// <returns></returns>
+    static Dictionary<string, string> Build_it_IT()
     {
-        string lang = "it-it.";
+        string lang = BuildCodeLang("it-IT");
         Dictionary<string, string> tableErrorMsg = new Dictionary<string, string>
         {
             { lang + ErrorCode.True, "{0} deve essere true" },
@@ -208,12 +223,14 @@ internal class ErrorMessagesTableBuilder
             { lang + ErrorCode.Digits, "{0} deve contenere solo cifre" },
             { lang + ErrorCode.LettersDigitsUnderscore, "{0} deve contenere solo lettere, cifre o il carattere underscore" },
 
+            { lang + ErrorCode.Contains, "{0} deve contenere: {1}" },
+            { lang + ErrorCode.NotContains, "{0} non deve contenere: {1}" },
+
             { lang + ErrorCode.StartsWith, "{0} deve iniziare con: {1}" },
             { lang + ErrorCode.EndsWith, "{0} deve terminare con: {1}" },
             { lang + ErrorCode.FirstCharIn, "{0}: il primo carattere deve essere uno dei seguenti: {1}" },
             { lang + ErrorCode.FirstCharNotIn, "{0}: il primo carattere non deve essere uno dei seguenti: {1}" },
-            { lang + ErrorCode.Contains, "{0} deve contenere: {1}" },
-            { lang + ErrorCode.NotContains, "{0} non deve contenere: {1}" },
+            { lang + ErrorCode.FirstCharLetter, "{0} il primo carattere deve essere una lettera" },
 
             { lang + ErrorCode.BetweenLength, "{0} deve avere una lunghezza compresa tra {1} e {2} caratteri" },
             { lang + ErrorCode.MinLength, "{0} deve avere almeno {1} caratteri"  },
@@ -240,9 +257,13 @@ internal class ErrorMessagesTableBuilder
         return tableErrorMsg;
     }
 
-    static Dictionary<string, string> Build_de_de()
+    /// <summary>
+    /// German (Germany)
+    /// </summary>
+    /// <returns></returns>
+    static Dictionary<string, string> Build_de_DE()
     {
-        string lang = "de-de.";
+        string lang = BuildCodeLang("de-DE");
         Dictionary<string, string> tableErrorMsg = new Dictionary<string, string>
         {
             { lang + ErrorCode.True, "{0} muss wahr sein" },
@@ -256,12 +277,14 @@ internal class ErrorMessagesTableBuilder
             { lang + ErrorCode.Digits, "{0} darf nur Ziffern enthalten" },
             { lang + ErrorCode.LettersDigitsUnderscore, "{0} darf nur Buchstaben, Ziffern oder Unterstriche enthalten" },
 
+            { lang + ErrorCode.Contains, "{0} muss Folgendes enthalten: {1}" },
+            { lang + ErrorCode.NotContains, "{0} darf Folgendes nicht enthalten: {1}" },
+
             { lang + ErrorCode.StartsWith, "{0} muss mit folgendem beginnen: {1}" },
             { lang + ErrorCode.EndsWith, "{0} muss mit folgendem enden: {1}" },
             { lang + ErrorCode.FirstCharIn, "{0}: das erste Zeichen muss eines der folgenden sein: {1}" },
             { lang + ErrorCode.FirstCharNotIn, "{0}: das erste Zeichen darf nicht eines der folgenden sein: {1}" },
-            { lang + ErrorCode.Contains, "{0} muss Folgendes enthalten: {1}" },
-            { lang + ErrorCode.NotContains, "{0} darf Folgendes nicht enthalten: {1}" },
+            { lang + ErrorCode.FirstCharLetter, "{0} das erste Zeichen muss ein Buchstabe sein" },
 
             { lang + ErrorCode.BetweenLength, "{0} muss zwischen {1} und {2} Zeichen lang sein" },
             { lang + ErrorCode.MinLength, "{0} muss mindestens {1} Zeichen lang sein"  },
@@ -287,9 +310,13 @@ internal class ErrorMessagesTableBuilder
         return tableErrorMsg;
     }
 
-    static Dictionary<string, string> Build_es_es()
+    /// <summary>
+    /// es-ES means Spanish (Spain)
+    /// </summary>
+    /// <returns></returns>
+    static Dictionary<string, string> Build_es_ES()
     {
-        string lang = "es-es.";
+        string lang = BuildCodeLang("es-ES");
         Dictionary<string, string> tableErrorMsg = new Dictionary<string, string>
         {
             { lang + ErrorCode.True, "{0} debe ser verdadero" },
@@ -303,12 +330,14 @@ internal class ErrorMessagesTableBuilder
             { lang + ErrorCode.Digits, "{0} debe contener solo dígitos" },
             { lang + ErrorCode.LettersDigitsUnderscore, "{0} debe contener solo letras, dígitos o el carácter carácter de subrayado (guion bajo)" },
 
+            { lang + ErrorCode.Contains, "{0} debe contener: {1}" },
+            { lang + ErrorCode.NotContains, "{0} no debe contener: {1}" },
+
             { lang + ErrorCode.StartsWith, "{0} debe comenzar por: {1}" },
             { lang + ErrorCode.EndsWith, "{0} debe terminar en: {1}" },
             { lang + ErrorCode.FirstCharIn, "{0} debe tener como primer carácter uno de los siguientes: {1}" },
             { lang + ErrorCode.FirstCharNotIn, "{0} no debe tener como primer carácter uno de los siguientes: {1}" },
-            { lang + ErrorCode.Contains, "{0} debe contener: {1}" },
-            { lang + ErrorCode.NotContains, "{0} no debe contener: {1}" },
+            { lang + ErrorCode.FirstCharLetter, "{0} El primer carácter debe ser una letra" },
 
             { lang + ErrorCode.BetweenLength, "{0} debe tener entre {1} y {2} caracteres" },
             { lang + ErrorCode.MinLength, "{0} debe tener al menos {1} caracteres"  },
@@ -334,9 +363,9 @@ internal class ErrorMessagesTableBuilder
         return tableErrorMsg;
     }
 
-    static Dictionary<string, string> Build_fr_fr()
+    static Dictionary<string, string> Build_fr_FR()
     {
-        string lang = "fr-fr.";
+        string lang = BuildCodeLang("fr-FR");
         Dictionary<string, string> tableErrorMsg = new Dictionary<string, string>
         {
             { lang + ErrorCode.True, "{0} doit être vrai" },
@@ -349,12 +378,14 @@ internal class ErrorMessagesTableBuilder
             { lang + ErrorCode.Digits, "{0} doit contenir seulement des chiffres" },
             { lang + ErrorCode.LettersDigitsUnderscore, "{0} doit contenir seulement des lettres, chiffres ou le caractère underscore" },
 
+            { lang + ErrorCode.Contains, "{0} doit contenir: {1}" },
+            { lang + ErrorCode.NotContains, "{0} ne doit pas contenir: {1}" },
+
             { lang + ErrorCode.StartsWith, "{0} doit commencer par: {1}" },
             { lang + ErrorCode.EndsWith, "{0} doit se terminer par: {1}" },
             { lang + ErrorCode.FirstCharIn, "{0} doit avoir en premier un de ces caractère(s): {1}" },
             { lang + ErrorCode.FirstCharNotIn, "{0} ne doit pas avoir en premier un de ces caractère(s): {1}" },
-            { lang + ErrorCode.Contains, "{0} doit contenir: {1}" },
-            { lang + ErrorCode.NotContains, "{0} ne doit pas contenir: {1}" },
+            { lang + ErrorCode.FirstCharLetter, "{0} le premier caractère doit être une lettre" },
 
             { lang + ErrorCode.BetweenLength, "{0} doit contenir entre {1} et {2} caractères" },
             { lang + ErrorCode.MinLength, "{0} doit contenir au moins {1} caractères"  },
@@ -381,9 +412,13 @@ internal class ErrorMessagesTableBuilder
         return tableErrorMsg;
     }
 
-    static Dictionary<string, string> Build_zh_cn()
+    /// <summary>
+    /// Chinese (Simplified, China)
+    /// </summary>
+    /// <returns></returns>
+    static Dictionary<string, string> Build_zh_CN()
     {
-        string lang = "zh-cn.";
+        string lang = BuildCodeLang("zh-CN");
         Dictionary<string, string> tableErrorMsg = new Dictionary<string, string>
         {
             { lang + ErrorCode.True, "{0} 必须为 true" },
@@ -397,12 +432,14 @@ internal class ErrorMessagesTableBuilder
             { lang + ErrorCode.Digits, "{0} 只能包含数字" },
             { lang + ErrorCode.LettersDigitsUnderscore, "{0} 只能包含字母、数字或下划线" },
 
-            { lang + ErrorCode.StartsWith, "{0} 必须以以下内容开头：{1}" },
-            { lang + ErrorCode.EndsWith, "{0} 必须以以下内容结尾：{1}" },
             { lang + ErrorCode.Contains, "{0} 必须包含：{1}" },
             { lang + ErrorCode.NotContains, "{0} 不能包含：{1}" },
+
+            { lang + ErrorCode.StartsWith, "{0} 必须以以下内容开头：{1}" },
+            { lang + ErrorCode.EndsWith, "{0} 必须以以下内容结尾：{1}" },
             { lang + ErrorCode.FirstCharIn, "{0} 的第一个字符必须是以下字符之一：{1}" },
             { lang + ErrorCode.FirstCharNotIn, "{0} 的第一个字符不能是以下字符之一：{1}" },
+            { lang + ErrorCode.FirstCharLetter, "{0} 第一个字符必须是字母" },
 
             { lang + ErrorCode.BetweenLength, "{0} 的长度必须介于 {1} 和 {2} 个字符之间" },
             { lang + ErrorCode.MinLength, "{0} 的长度至少为 {1} 个字符" },
@@ -426,11 +463,18 @@ internal class ErrorMessagesTableBuilder
         return tableErrorMsg;
     }
 
-    static Dictionary<string, string> Build_hi_in()
+    /// <summary>
+    /// Hindi (India)
+    /// </summary>
+    /// <returns></returns>
+    static Dictionary<string, string> Build_hi_IN()
     {
-        string lang = "hi-in.";
+        string lang = BuildCodeLang("hi-IN");
         Dictionary<string, string> tableErrorMsg = new Dictionary<string, string>
         {
+            { lang + ErrorCode.True, "{0} सत्य होना चाहिए।" },
+            { lang + ErrorCode.False, "{0} झूठा होना चाहिए।" },
+
             { lang + ErrorCode.Null, "{0} का मान null होना चाहिए" },
             { lang + ErrorCode.NotNull, "{0} आवश्यक है" },
             { lang + ErrorCode.NotNullOrEmpty, "{0} आवश्यक है" },
@@ -440,12 +484,14 @@ internal class ErrorMessagesTableBuilder
             { lang + ErrorCode.Digits, "{0} में केवल अंक होने चाहिए" },
             { lang + ErrorCode.LettersDigitsUnderscore, "{0} में केवल अक्षर, अंक या अंडरस्कोर होना चाहिए" },
 
-            { lang + ErrorCode.StartsWith, "{0} की शुरुआत इनसे होनी चाहिए: {1}" },
-            { lang + ErrorCode.EndsWith, "{0} का अंत इनसे होना चाहिए: {1}" },
             { lang + ErrorCode.Contains, "{0} में यह शामिल होना चाहिए: {1}" },
             { lang + ErrorCode.NotContains, "{0} में यह शामिल नहीं होना चाहिए: {1}" },
+
+            { lang + ErrorCode.StartsWith, "{0} की शुरुआत इनसे होनी चाहिए: {1}" },
+            { lang + ErrorCode.EndsWith, "{0} का अंत इनसे होना चाहिए: {1}" },
             { lang + ErrorCode.FirstCharIn, "{0} का पहला अक्षर इनमें से एक होना चाहिए: {1}" },
             { lang + ErrorCode.FirstCharNotIn, "{0} का पहला अक्षर इनमें से कोई नहीं होना चाहिए: {1}" },
+            { lang + ErrorCode.FirstCharLetter, "{0} पहला अक्षर एक अक्षर होना चाहिए।" },
 
             { lang + ErrorCode.BetweenLength, "{0} की लंबाई {1} और {2} अक्षरों के बीच होनी चाहिए" },
             { lang + ErrorCode.MinLength, "{0} की लंबाई कम से कम {1} अक्षर होनी चाहिए" },
@@ -469,9 +515,13 @@ internal class ErrorMessagesTableBuilder
         return tableErrorMsg;
     }
 
-    static Dictionary<string, string> Build_pt_pt()
+    /// <summary>
+    /// Portuguese (Portugal)
+    /// </summary>
+    /// <returns></returns>
+    static Dictionary<string, string> Build_pt_PT()
     {
-        string lang = "pt-pt.";
+        string lang = BuildCodeLang("pt-PT");
         Dictionary<string, string> tableErrorMsg = new Dictionary<string, string>
         {
             { lang + ErrorCode.True, "{0} deve ser verdadeiro" },
@@ -485,12 +535,14 @@ internal class ErrorMessagesTableBuilder
             { lang + ErrorCode.Digits, "{0} deve conter apenas algarismos" },
             { lang + ErrorCode.LettersDigitsUnderscore, "{0} deve conter apenas letras, algarismos ou o carácter de sublinhado" },
 
-            { lang + ErrorCode.StartsWith, "{0} deve começar por: {1}" },
-            { lang + ErrorCode.EndsWith, "{0} deve terminar por: {1}" },
             { lang + ErrorCode.Contains, "{0} deve conter: {1}" },
             { lang + ErrorCode.NotContains, "{0} não deve conter: {1}" },
+
+            { lang + ErrorCode.StartsWith, "{0} deve começar por: {1}" },
+            { lang + ErrorCode.EndsWith, "{0} deve terminar por: {1}" },
             { lang + ErrorCode.FirstCharIn, "{0} deve ter como primeiro carácter um dos seguintes: {1}" },
             { lang + ErrorCode.FirstCharNotIn, "{0} não deve ter como primeiro carácter um dos seguintes: {1}" },
+            { lang + ErrorCode.FirstCharLetter, "{0} O primeiro caractere deve ser uma letra" },
 
             { lang + ErrorCode.BetweenLength, "{0} deve ter entre {1} e {2} caracteres" },
             { lang + ErrorCode.MinLength, "{0} deve ter pelo menos {1} caracteres" },
@@ -514,9 +566,13 @@ internal class ErrorMessagesTableBuilder
         return tableErrorMsg;
     }
 
-    static Dictionary<string, string> Build_pt_br()
+    /// <summary>
+    /// Portuguese (Brazil)
+    /// </summary>
+    /// <returns></returns>
+    static Dictionary<string, string> Build_pt_BR()
     {
-        string lang = "pt-br.";
+        string lang = BuildCodeLang("pt-BR");
         Dictionary<string, string> tableErrorMsg = new Dictionary<string, string>
         {
             { lang + ErrorCode.True, "{0} deve ser verdadeiro" },
@@ -530,12 +586,14 @@ internal class ErrorMessagesTableBuilder
             { lang + ErrorCode.Digits, "{0} deve conter apenas dígitos" },
             { lang + ErrorCode.LettersDigitsUnderscore, "{0} deve conter apenas letras, dígitos ou sublinhado" },
 
-            { lang + ErrorCode.StartsWith, "{0} deve começar com: {1}" },
-            { lang + ErrorCode.EndsWith, "{0} deve terminar com: {1}" },
             { lang + ErrorCode.Contains, "{0} deve conter: {1}" },
             { lang + ErrorCode.NotContains, "{0} não deve conter: {1}" },
+
+            { lang + ErrorCode.StartsWith, "{0} deve começar com: {1}" },
+            { lang + ErrorCode.EndsWith, "{0} deve terminar com: {1}" },
             { lang + ErrorCode.FirstCharIn, "{0} deve ter como primeiro caractere um dos seguintes: {1}" },
             { lang + ErrorCode.FirstCharNotIn, "{0} não deve ter como primeiro caractere um dos seguintes: {1}" },
+            { lang + ErrorCode.FirstCharLetter, "{0} O primeiro caractere deve ser uma letra" },
 
             { lang + ErrorCode.BetweenLength, "{0} deve ter entre {1} e {2} caracteres" },
             { lang + ErrorCode.MinLength, "{0} deve ter pelo menos {1} caracteres" },
@@ -559,9 +617,13 @@ internal class ErrorMessagesTableBuilder
         return tableErrorMsg;
     }
 
-    static Dictionary<string, string> Build_da_dk()
+    /// <summary>
+    /// Danish (Denmark)
+    /// </summary>
+    /// <returns></returns>
+    static Dictionary<string, string> Build_da_DK()
     {
-        string lang = "da-dk.";
+        string lang = BuildCodeLang("da-DK");
         Dictionary<string, string> tableErrorMsg = new Dictionary<string, string>
         {
             { lang + ErrorCode.True, "{0} skal være sand" },
@@ -575,12 +637,14 @@ internal class ErrorMessagesTableBuilder
             { lang + ErrorCode.Digits, "{0} må kun indeholde cifre" },
             { lang + ErrorCode.LettersDigitsUnderscore, "{0} må kun indeholde bogstaver, cifre eller understreg" },
 
+            { lang + ErrorCode.Contains, "{0} skal indeholde: {1}" },
+            { lang + ErrorCode.NotContains, "{0} må ikke indeholde: {1}" },
+
             { lang + ErrorCode.StartsWith, "{0} skal starte med: {1}" },
             { lang + ErrorCode.EndsWith, "{0} skal slutte med: {1}" },
             { lang + ErrorCode.FirstCharIn, "{0} skal have som første tegn et af følgende: {1}" },
             { lang + ErrorCode.FirstCharNotIn, "{0} må ikke have som første tegn et af følgende: {1}" },
-            { lang + ErrorCode.Contains, "{0} skal indeholde: {1}" },
-            { lang + ErrorCode.NotContains, "{0} må ikke indeholde: {1}" },
+            { lang + ErrorCode.FirstCharLetter, "{0} Det første tegn skal være et bogstav" },
 
             { lang + ErrorCode.BetweenLength, "{0} skal have mellem {1} og {2} tegn" },
             { lang + ErrorCode.MinLength, "{0} skal have mindst {1} tegn" },
@@ -606,9 +670,13 @@ internal class ErrorMessagesTableBuilder
         return tableErrorMsg;
     }
 
-    static Dictionary<string, string> Build_bn_bd()
+    /// <summary>
+    /// bengali (Bangladesh)
+    /// </summary>
+    /// <returns></returns>
+    static Dictionary<string, string> Build_bn_BD()
     {
-        string lang = "bn-bd.";
+        string lang = BuildCodeLang("bn-BD");
         Dictionary<string, string> tableErrorMsg = new Dictionary<string, string>
         {
             { lang + ErrorCode.True, "{0} সত্য হতে হবে" },
@@ -622,12 +690,14 @@ internal class ErrorMessagesTableBuilder
             { lang + ErrorCode.Digits, "{0} শুধুমাত্র সংখ্যা থাকতে হবে" },
             { lang + ErrorCode.LettersDigitsUnderscore, "{0} শুধুমাত্র অক্ষর, সংখ্যা বা আন্ডারস্কোর থাকতে হবে" },
 
-            { lang + ErrorCode.StartsWith, "{0} এর সাথে শুরু হতে হবে: {1}" },
-            { lang + ErrorCode.EndsWith, "{0} এর সাথে শেষ হতে হবে: {1}" },
             { lang + ErrorCode.Contains, "{0} এ থাকতে হবে: {1}" },
             { lang + ErrorCode.NotContains, "{0} এ থাকা উচিত নয়: {1}" },
+
+            { lang + ErrorCode.StartsWith, "{0} এর সাথে শুরু হতে হবে: {1}" },
+            { lang + ErrorCode.EndsWith, "{0} এর সাথে শেষ হতে হবে: {1}" },
             { lang + ErrorCode.FirstCharIn, "{0} এর প্রথম অক্ষর এই একটি হতে হবে: {1}" },
             { lang + ErrorCode.FirstCharNotIn, "{0} এর প্রথম অক্ষর এই একটি নয় হতে হবে: {1}" },
+            { lang + ErrorCode.FirstCharLetter, "{0} প্রথম অক্ষরটি অবশ্যই একটি বর্ণ হতে হবে।" },
 
             { lang + ErrorCode.BetweenLength, "{0} এর দৈর্ঘ্য {1} এবং {2} অক্ষরের মধ্যে হতে হবে" },
             { lang + ErrorCode.MinLength, "{0} এর দৈর্ঘ্য কমপক্ষে {1} অক্ষর হতে হবে" },
@@ -652,6 +722,9 @@ internal class ErrorMessagesTableBuilder
     }
 
     /// <summary>
+    /// nl means Dutch — the Dutch language. It is not tied to a specific country.
+    /// For the Netherlands, the regional code is nl-NL.
+    /// het Nederlands (nl)
     /// • nl : Le néerlandais en général (sans distinction de pays).
     /// • nl-NL : Le néerlandais des Pays-Bas(souvent appelé « hollandais »).
     /// • nl-BE : Le néerlandais de Belgique(le flamand).
@@ -659,7 +732,7 @@ internal class ErrorMessagesTableBuilder
     /// <returns></returns>
     static Dictionary<string, string> Build_nl()
     {
-        string lang = "nl.";
+        string lang = BuildCodeLang("nl");
         Dictionary<string, string> tableErrorMsg = new Dictionary<string, string>
         {
             { lang + ErrorCode.True, "{0} moet waar zijn" },
@@ -673,12 +746,14 @@ internal class ErrorMessagesTableBuilder
             { lang + ErrorCode.Digits, "{0} moet alleen cijfers bevatten" },
             { lang + ErrorCode.LettersDigitsUnderscore, "{0} mag alleen letters, cijfers of onderstrepingsteken bevatten" },
 
-            { lang + ErrorCode.StartsWith, "{0} moet beginnen met: {1}" },
-            { lang + ErrorCode.EndsWith, "{0} moet eindigen met: {1}" },
             { lang + ErrorCode.Contains, "{0} moet bevatten: {1}" },
             { lang + ErrorCode.NotContains, "{0} mag niet bevatten: {1}" },
+
+            { lang + ErrorCode.StartsWith, "{0} moet beginnen met: {1}" },
+            { lang + ErrorCode.EndsWith, "{0} moet eindigen met: {1}" },
             { lang + ErrorCode.FirstCharIn, "{0} eerste teken moet een van deze zijn: {1}" },
             { lang + ErrorCode.FirstCharNotIn, "{0} eerste teken mag niet een van deze zijn: {1}" },
+            { lang + ErrorCode.FirstCharLetter, "{0} Het eerste teken moet een letter zijn" },
 
             { lang + ErrorCode.BetweenLength, "{0} lengte moet tussen {1} en {2} tekens zijn" },
             { lang + ErrorCode.MinLength, "{0} moet minimaal {1} tekens lang zijn" },
@@ -700,6 +775,11 @@ internal class ErrorMessagesTableBuilder
         };
 
         return tableErrorMsg;
+    }
+
+    static string BuildCodeLang(string codeLang)
+    {
+        return codeLang.ToLower() + ".";
     }
 
 }
