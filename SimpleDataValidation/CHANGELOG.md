@@ -9,13 +9,6 @@ StrToInt                   Check that the string value is an integer.
 StrToUInt                  Check that the string value is an unsigned integer.
 StrToNumber                Check that the string value is a number (int, uint, double). Accept comma and dot for decimal separator.
 
--New chain validation available:
-
--Improvements:
-
--Languages:
-Added new language for error messages:   
-
 
 -93 unit tests.
 
