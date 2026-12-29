@@ -201,8 +201,6 @@ public class TestBankCardValidator
     [TestMethod]
     public void BankCardNumberHiperCard()
     {
-        string errMsg;
-
         // 637095 : 
         int res = BankCardValidator.CheckCardNumber(BankCardBank.HiperCard, "6370 9511 1122 2231");
         Assert.AreEqual(0, res);

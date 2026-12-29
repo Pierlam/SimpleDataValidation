@@ -802,7 +802,6 @@ public partial class RuleValidator
 
     public static string FormatDate(string dataName, string value, string[] formats, string errorMessage)
     {
-        bool res = false;
         foreach (var dateFormat in formats)
         {
             // one is good, ok
